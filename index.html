@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Muse 六層協作架構 — 新手完全指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,a.btn { min-height:2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)); }
+  :root{
+    --bg:#f6f7f9; --surface:#ffffff; --surface2:#eef1f5; --ink:#17202b; --muted:#5b6b7f; --line:#dde3ea;
+    --teal:#0f766e; --teal-bg:#e6f4f1; --amber:#b45309; --amber-bg:#fef3c7;
+    --indigo:#4338ca; --violet:#7c3aed; --rose:#be3455; --blue:#1d6fb8; --green:#15803d; --orange:#c2410c;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0f141b; --surface:#171f2a; --surface2:#1e2938; --ink:#e8edf3; --muted:#9fb0c3; --line:#2a3648; --teal-bg:#12332f; --amber-bg:#3a2c0a; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;line-height:1.75;font-size:16px}
+  a{color:var(--teal)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* Hero */
+  .hero{padding:44px 20px 28px}
+  .hero h1{font-family:"Noto Serif TC",serif;font-size:clamp(30px,6vw,52px);line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
+  .hero h1 em{font-style:normal;color:var(--teal);box-shadow:inset 0 -12px 0 var(--teal-bg)}
+  .hero p.lead{font-size:18px;color:var(--muted);max-width:720px;margin:0 0 20px}
+  .analogy{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.analogy{grid-template-columns:1fr}}
+  .analogy b{display:block;margin-bottom:4px}
+  .analogy p{margin:0;color:var(--muted);font-size:15px}
+  /* Jump nav */
+  .jump{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0}
+  .jump .wrap{display:flex;gap:8px;flex-wrap:wrap}
+  @media(max-width:640px){.jump{position:static}.jump a{font-size:13px;padding:7px 11px}}
+  .jump a{white-space:nowrap;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;min-height:36px}
+  .jump a.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  /* Part banners */
+  .part{margin:36px 0 0;border-radius:22px;padding:26px 24px;color:#fff;overflow:hidden;position:relative}
+  .part-1{background:linear-gradient(120deg,#0f766e,#115e59)}
+  .part-2{background:linear-gradient(120deg,#1e293b,#4338ca)}
+  .part .kicker{font-size:13px;font-weight:900;letter-spacing:.14em;opacity:.85}
+  .part h2{font-family:"Noto Serif TC",serif;font-size:clamp(24px,4vw,34px);margin:6px 0 8px;line-height:1.25}
+  .part p{margin:0;opacity:.92;max-width:680px}
+  .part .who{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .part .who span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+  section{padding:28px 0 8px}
+  h3.sec{font-size:22px;margin:0 0 6px}
+  p.sub{color:var(--muted);margin:0 0 18px;max-width:720px}
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:720px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .step i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:8px}
+  .step b{display:block}.step p{margin:4px 0 0;color:var(--muted);font-size:14px}
+  /* Filters */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
+  .filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}
+  .filters button.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .group-title{margin:26px 0 10px;font-size:15px;font-weight:900;letter-spacing:.06em;color:var(--teal)}
+  .grid20{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:720px){.grid20{grid-template-columns:1fr}}
+  .case{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .case[hidden]{display:none}
+  .case-head{display:flex;gap:10px;align-items:flex-start}
+  .num{flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:var(--surface2);display:grid;place-items:center;font-weight:900;font-size:14px}
+  .case h4{margin:2px 0 0;font-size:16px;line-height:1.4}
+  .say{margin:12px 0 8px;background:var(--teal-bg);border-radius:12px;padding:10px 12px;font-size:14.5px}
+  .say::before{content:"你這樣說 → ";font-weight:900;color:var(--teal);font-size:12px;display:block;letter-spacing:.05em}
+  .does{margin:0;color:var(--muted);font-size:14px}
+  .does::before{content:"Muse 會：";font-weight:700;color:var(--ink)}
+  .note{background:var(--amber-bg);border-radius:14px;padding:14px 16px;font-size:14.5px;margin:18px 0}
+  /* Stack diagram */
+  .stack{display:grid;gap:8px;margin:18px 0}
+  .stack a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 16px}
+  .stack a:hover{border-color:var(--teal)}
+  .dot{width:14px;height:14px;border-radius:50%;flex:0 0 14px}
+  .stack b{font-size:16px}.stack span{color:var(--muted);font-size:14px;margin-left:auto;text-align:right}
+  @media(max-width:560px){.stack span{display:none}}
+  /* Layer articles */
+  .layer{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;margin:0 0 16px;scroll-margin-top:80px}
+  .layer-head{display:flex;gap:14px;align-items:flex-start}
+  .layer-no{width:44px;height:44px;flex:0 0 44px;border-radius:13px;color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+  .layer h3{margin:0;font-size:20px}
+  .layer .meta{color:var(--muted);font-size:14px;margin:0}
+  .layer .metaphor{font-weight:700;margin:12px 0 4px}
+  .layer ul{margin:6px 0 0;padding-left:20px;color:var(--muted)} .layer li{margin:3px 0}
+  .entry{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  @media(max-width:640px){.entry{grid-template-columns:1fr}}
+  .entry div{background:var(--surface2);border-radius:12px;padding:12px 14px;font-size:14px}
+  .entry div b{display:block;margin-bottom:4px;font-size:13px;letter-spacing:.06em}
+  .example{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;font-size:14.5px}
+  .example b{color:var(--teal)}
+  .todo{margin-top:10px;background:var(--teal-bg);border-radius:12px;padding:10px 14px;font-size:14.5px}
+  /* Rules */
+  .rules{display:grid;gap:12px}
+  .rule{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:52px 1fr;gap:14px}
+  @media(max-width:520px){.rule{grid-template-columns:1fr}}
+  .rule .big{font-family:"Noto Serif TC",serif;font-size:28px;font-weight:900;color:var(--indigo);line-height:1}
+  .rule h4{margin:0 0 4px}.rule p{margin:0;color:var(--muted);font-size:14.5px}
+  .rule .bad{color:var(--rose)}
+  /* Table -> cards on mobile */
+  .map-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14.5px}
+  .map-table th,.map-table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  .map-table th{background:var(--surface2)}
+  @media(max-width:680px){.map-table thead{display:none}.map-table tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.map-table td{display:block;border:0;padding:4px 14px}.map-table td::before{content:attr(data-l);font-weight:900;font-size:12px;color:var(--muted);display:block}}
+  pre.template{background:#111827;color:#e5e7eb;border-radius:16px;padding:18px;overflow-x:auto;font-size:13.5px;line-height:1.7;white-space:pre-wrap}
+  .btn{border:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:800;cursor:pointer;font-family:inherit;font-size:14px;display:inline-flex;align-items:center}
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-bottom:10px}
+  .faq summary{font-weight:800;cursor:pointer;padding:10px 0}
+  .faq p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+  .checklist{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .checklist li{margin:8px 0}
+  .invite{margin:28px 0 0;background:linear-gradient(135deg,var(--teal-bg),var(--surface));border:1px solid var(--teal);border-radius:20px;padding:26px 22px;text-align:center}
+  .invite .invite-label{font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--teal);margin:0 0 6px}
+  .invite h3{font-size:22px;margin:0 0 8px;line-height:1.35}
+  .invite p{color:var(--muted);margin:0 auto 16px;max-width:620px;font-size:15px}
+  .invite-code-box{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;max-width:560px;margin:0 auto 16px}
+  .invite-code{font-size:clamp(30px,7vw,42px);font-weight:900;letter-spacing:.22em;line-height:1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+  .invite-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .invite-actions .btn{text-decoration:none}
+  .invite-actions .btn.secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+  .invite-steps{margin:16px auto 0;max-width:620px;text-align:left;color:var(--muted);font-size:14.5px;background:var(--surface);border-radius:12px;padding:14px 18px}
+  .invite-steps ol{margin:6px 0 0;padding-left:20px}
+  .invite-steps li{margin:4px 0}
+  .invite-msg{display:block;margin-top:10px;color:var(--teal);font-weight:700;min-height:1.5em;font-size:14px}
+  .credit{margin:28px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;text-align:center}
+  .credit .credit-label{font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--teal);margin:0 0 6px}
+  .credit .credit-main{font-size:16.5px;font-weight:700;margin:0;line-height:1.6}
+  .credit .credit-main strong{color:var(--ink)}
+  .credit .credit-sub{color:var(--muted);font-size:14px;margin:6px 0 0}
+  footer{padding:20px 0 40px;color:var(--muted);font-size:13.5px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap hero">
+  <h1>Muse 不是聊天機器人，<br>是一位<em>會記得你</em>的助理</h1>
+  <p class="lead">很多人第一次用 AI，以為就是「問一句、答一句」。Muse 不一樣：它有自己的記憶、檔案和工作桌，你交代過的事不用每次重講，交辦到一半的工作下次還接得上。這一頁用最白話的方式，帶你認識它怎麼運作、你該怎麼跟它合作。</p>
+  <div class="analogy">
+    <div><b>把它想成一位真人助理</b><p>真人助理會有：要完成的目標、跟你討論事情的對話、工作成果的文件、記在腦子裡的你的習慣、牆上的進度白板，還有行事曆上的定期提醒。Muse 的「六層架構」就是這六樣東西。</p></div>
+    <div><b>這頁分兩部分，看你是哪一種人</b><p><strong>第一部分</strong>給所有人：平常日子怎麼用最省力，附 20 個最常見的例子。<strong>第二部分</strong>給有專案的人：六層架構完整說明、電腦與手機入口、長期不混亂的合作方法。</p></div>
+  </div>
+</div>
+
+<nav class="jump"><div class="wrap">
+  <a class="primary" href="#part1">第一部分・日常助理</a>
+  <a href="#cases">20 個常見例子</a>
+  <a href="#part2">第二部分・專案協作</a>
+  <a href="#layers">六層逐層說明</a>
+  <a href="#example-project">通用專案實例</a>
+  <a href="#start">開始清單</a>
+  <a href="#invite">用邀請碼註冊 Muse</a>
+</div></nav>
+
+<div class="wrap">
+  <!-- ================= PART 1 ================= -->
+  <div class="part part-1" id="part1">
+    <div class="kicker">PART 1 — FOR EVERYONE</div>
+    <h2>第一部分：給一般人，當你的個人助理用</h2>
+    <p>你不需要懂任何架構，也不用學指令。就像跟助理說話一樣，用平常講話的方式交代事情就好。這一部分講日常怎麼用最省力。</p>
+    <div class="who"><span>適合：第一次用 AI 的人</span><span>適合：只想處理生活雜事的人</span><span>閱讀時間：約 5 分鐘</span></div>
+  </div>
+
+  <section>
+    <h3 class="sec">日常使用，只有三步</h3>
+    <p class="sub">不用先想好完美的問法。先說你要的結果，細節不夠 Muse 會反問你；做完不滿意，直接說哪裡要改就好。</p>
+    <div class="steps">
+      <div class="step"><i>1</i><b>用說的交代結果</b><p>不要只丟一個問題，說清楚「要做什麼、給誰用、有什麼限制」。例如預算、日期、人數，都是關鍵資訊。</p></div>
+      <div class="step"><i>2</i><b>先看草稿，再決定</b><p>寄信、訂位、花錢這類動作，Muse 會先給你預覽確認，不會自己就送出去。你點頭了才執行。</p></div>
+      <div class="step"><i>3</i><b>好用的背景，叫它記住</b><p>像是「我不吃香菜」「報告都用繁體中文」，講一次並說「幫我記住」，以後就不用每次重講。</p></div>
+    </div>
+    <div class="note"><strong>一個觀念先講清楚：</strong>下面 20 項是依照 Muse 內建功能推估的常見需求分類，不是官方公布的用戶統計排名。順序不代表名次，目的是讓你一看就知道「原來這種事也可以交給它」。</div>
+  </section>
+
+  <section id="cases">
+    <h3 class="sec">一般人最常請 Muse 幫忙的 20 件事</h3>
+    <p class="sub">每一項都有一個可以直接照著說的例子。你不用背，看到哪一件跟你有關，就照那句話的講法開口就好。</p>
+    <div class="filters" role="group" aria-label="篩選案例">
+      <button class="active" data-f="all">全部 20 項</button>
+      <button data-f="life">生活與時間</button>
+      <button data-f="work">文件與工作</button>
+      <button data-f="money">消費與旅行</button>
+      <button data-f="create">創作與自我照顧</button>
+    </div>
+
+    <div class="group-title" data-group="life">生活與時間 — 每天都會碰到的事</div>
+    <div class="grid20">
+      <article class="case" data-cat="life"><div class="case-head"><span class="num">1</span><h4>收信、回信、整理信箱</h4></div><p class="say">「幫我找出還沒回的邀請信，幫我回一封婉拒信，語氣客氣一點。」</p><p class="does">先把符合的信撈出來給你看，再寫好回信草稿，你確認後才寄出，不會自己亂回。</p></article>
+      <article class="case" data-cat="life"><div class="case-head"><span class="num">2</span><h4>行事曆和約時間</h4></div><p class="say">「幫我找下週三下午，三個人都空的時間。」</p><p class="does">對照大家有空的時段，找出交集，提出 2–3 個選項給你挑，挑好再幫你發邀請。</p></article>
+      <article class="case" data-cat="life"><div class="case-head"><span class="num">6</span><h4>找餐廳、訂位、叫外送、買菜</h4></div><p class="say">「附近有沒有可以帶貓去的咖啡廳？順便幫我列今晚煮湯要買的菜。」</p><p class="does">依地點、營業時間和評價找店，也能把食譜直接變成一份買菜清單。</p></article>
+      <article class="case" data-cat="life"><div class="case-head"><span class="num">15</span><h4>找地點、查地圖和交通</h4></div><p class="say">「從中山站走過去要幾分鐘？開車會不會塞？」</p><p class="does">算步行、開車或大眾運輸的時間和路線，告訴你哪種方式最穩妥。</p></article>
+      <article class="case" data-cat="life"><div class="case-head"><span class="num">17</span><h4>提醒和定期檢查</h4></div><p class="say">「每週幫我檢查一次有沒有新進展；我那班飛機有延誤就告訴我。」</p><p class="does">把一次性的交代變成定期工作，到時間自己去查，有變化才來提醒你。</p></article>
+      <article class="case" data-cat="life"><div class="case-head"><span class="num">18</span><h4>聯絡人和發訊息</h4></div><p class="say">「幫我發訊息給對方，確認明天的時間有沒有變。」</p><p class="does">先把訊息內容寫給你看，你說可以，它才從你的帳號送出。</p></article>
+    </div>
+
+    <div class="group-title" data-group="work">文件與工作 — 把雜亂變整齊</div>
+    <div class="grid20">
+      <article class="case" data-cat="work"><div class="case-head"><span class="num">3</span><h4>寫文件、簡報、試算表</h4></div><p class="say">「把這份名單整理成可以寄出的表格，缺的欄位標出來。」</p><p class="does">把散亂的資料整理成正式文件或表格，缺資料的地方會標記，不會自己編一個填上去。</p></article>
+      <article class="case" data-cat="work"><div class="case-head"><span class="num">4</span><h4>查資料、做研究、整理重點</h4></div><p class="say">「幫我比較三家飯店的價格和位置，整理成一頁給我看。」</p><p class="does">去查真正的資料來源，再把差異整理成你一眼能決定的重點，並附上出處。</p></article>
+      <article class="case" data-cat="work"><div class="case-head"><span class="num">9</span><h4>學習、翻譯和解釋</h4></div><p class="say">「用中文解釋什麼是 CPM，舉一個生活化的例子。」</p><p class="does">把難懂的名詞翻成白話，還能依你的程度調整深淺，不懂可以一直追問。</p></article>
+      <article class="case" data-cat="work"><div class="case-head"><span class="num">10</span><h4>寫作、潤稿、寫信和想文案</h4></div><p class="say">「幫我把這段邀請寫得客氣一點，但不要太 formal。」</p><p class="does">保留你的意思，只調整語氣和順暢度；也能一次給你兩三種版本挑。</p></article>
+      <article class="case" data-cat="work"><div class="case-head"><span class="num">16</span><h4>開會記錄和待辦追蹤</h4></div><p class="say">「把這段會議錄音整理成：決定了什麼、誰負責、什麼時候要交。」</p><p class="does">把錄音或筆記變成清楚的結論和待辦清單，會後就不用再猜誰要做什麼。</p></article>
+      <article class="case" data-cat="work"><div class="case-head"><span class="num">19</span><h4>整理筆記和知識庫</h4></div><p class="say">「把我散在各處的筆記，整理成一個主題。」</p><p class="does">把不同地方的筆記彙整、去重、分類，變成一份之後找得到、用得上的資料。</p></article>
+    </div>
+
+    <div class="group-title" data-group="money">消費與旅行 — 要花錢的事，先幫你算清楚</div>
+    <div class="grid20">
+      <article class="case" data-cat="money"><div class="case-head"><span class="num">5</span><h4>旅行規劃和訂票訂房</h4></div><p class="say">「幫我排三天兩夜的行程，順便看機票，預算先抓一萬五。」</p><p class="does">把行程、交通和住宿排在一起比較，訂之前會把總價和條件講清楚給你確認。</p></article>
+      <article class="case" data-cat="money"><div class="case-head"><span class="num">7</span><h4>網購和比價</h4></div><p class="say">「找一台適合剪片的筆電，預算三萬內，幫我比三台。」</p><p class="does">依你的用途和預算找真正的商品，比較價格和規格差異，不會只丟一個連結給你。</p></article>
+      <article class="case" data-cat="money"><div class="case-head"><span class="num">8</span><h4>記帳和預算</h4></div><p class="say">「這個月外食花了多少？幫我做下個月的預算。」</p><p class="does">先把實際花費整理出來，再依你的收入和目標排出下個月的分配。</p></article>
+      <article class="case" data-cat="money"><div class="case-head"><span class="num">20</span><h4>日常問答和幫忙做決定</h4></div><p class="say">「這兩個方案選哪一個比較划算？幫我把差別列出來。」</p><p class="does">不只給答案，會把兩個選項的成本、風險和適合情境攤開，讓你自己做最後決定。</p></article>
+    </div>
+
+    <div class="group-title" data-group="create">創作與自我照顧 — 進階一點，但一樣是說了就做</div>
+    <div class="grid20">
+      <article class="case" data-cat="create"><div class="case-head"><span class="num">11</span><h4>社群和廣告投放</h4></div><p class="say">「幫我把這支 IG 貼文拿去投廣告，目標是讓人完成報名。」</p><p class="does">把你的一句話翻成廣告設定（預算、期間、對象），先做暫停的草稿給你預覽，你同意才會花錢。</p></article>
+      <article class="case" data-cat="create"><div class="case-head"><span class="num">12</span><h4>做網站、小工具和儀表板</h4></div><p class="say">「做一個可以點的進度表給我看，不要只有文字。」</p><p class="does">把資料做成像這一頁一樣的網頁，你可以直接點、可以直接傳給別人看。</p></article>
+      <article class="case" data-cat="create"><div class="case-head"><span class="num">13</span><h4>整理照片、做播客和語音摘要</h4></div><p class="say">「把本週重點做成五分鐘的語音版，我開車的時候聽。」</p><p class="does">把文字重點寫成講稿再唸出來，或幫你從照片庫裡找出指定的照片。</p></article>
+      <article class="case" data-cat="create"><div class="case-head"><span class="num">14</span><h4>健康、運動和睡眠</h4></div><p class="say">「看我這週的睡眠和運動有沒有達標，哪一天最差？」</p><p class="does">讀你手機或手錶同步的健康資料，整理成趨勢，而不是只報一個數字。</p></article>
+    </div>
+
+    <div class="note"><strong>給一般人的三個省力習慣：</strong>① 一次把限制講清楚（預算、日期、對象），來回就少一半。② 重要的偏好說「幫我記住」。③ 做到一半想改方向，直接說「停一下，我想先改成……」，不用重開一個對話。</div>
+  </section>
+
+  <!-- ================= PART 2 ================= -->
+  <div class="part part-2" id="part2">
+    <div class="kicker">PART 2 — FOR PROJECTS</div>
+    <h2>第二部分：給自由工作者、創業者與有專案的人</h2>
+    <p>當你的工作不是「問完就結束」，而是一件會持續好幾週、有很多檔案和決定的事，光靠聊天室一定會亂。這一部分把六層架構逐層拆開：每一層是什麼、入口在哪、以及怎麼長期合作才不會混淆。</p>
+    <div class="who"><span>適合：接案者 / 創業者</span><span>適合：同時跑 2 個以上專案的人</span><span>適合：想和其他 AI 交換工作的人</span></div>
+  </div>
+
+  <section>
+    <h3 class="sec">先看全圖：六層各管一件事</h3>
+    <p class="sub">點任何一層，會跳到它的詳細說明。記住一句話就好：<strong>目標是專案本體，側聊是工作線，檔案是唯一真相，記憶是免重講的背景，總覽是一眼看進度的地方，排程是自動幫你盯著的鬧鐘。</strong></p>
+    <div class="stack">
+      <a href="#layer1"><span class="dot" style="background:#1d6fb8"></span><b>1 目標層 Goals</b><span>為什麼做・做到哪・何時完成</span></a>
+      <a href="#layer2"><span class="dot" style="background:#0f766e"></span><b>2 側聊層 Side Chats</b><span>一條一條的工作線</span></a>
+      <a href="#layer3"><span class="dot" style="background:#b45309"></span><b>3 檔案層 Files</b><span>最後留下的成果與真相</span></a>
+      <a href="#layer4"><span class="dot" style="background:#7c3aed"></span><b>4 記憶層 Memory</b><span>不用每次重講的背景與規則</span></a>
+      <a href="#layer5"><span class="dot" style="background:#be3455"></span><b>5 總覽層 Spaces / 儀表板</b><span>一眼看全部進度</span></a>
+      <a href="#layer6"><span class="dot" style="background:#15803d"></span><b>6 排程層 Schedules</b><span>定期檢查與提醒</span></a>
+    </div>
+    <div class="note"><strong>找不到入口時的萬用方法：</strong>電腦版按 <strong>Cmd+K</strong>（Windows 是 Ctrl+K）搜尋名稱直接打開；或直接在對話裡問 Muse「某某東西在哪裡／幫我打開」，它會帶你去。手機版先打開左側的側邊選單，大部分入口都在那裡和 Library 裡面。</div>
+  </section>
+
+  <section id="layers">
+    <h3 class="sec">六層逐層說明</h3>
+    <p class="sub">每一層都用同樣的格式講：是什麼、負責什麼、電腦版入口、手機版入口、實例、你該做的事。看完一層，就懂一層。</p>
+
+    <article class="layer" id="layer1">
+      <div class="layer-head"><span class="layer-no" style="background:#1d6fb8">1</span><div><h3>目標層 Goals — 專案本體</h3><p class="meta">回答：為什麼做？做到哪算完成？什麼時候要交？</p></div></div>
+      <p class="metaphor">比喻：專案的任務書，也是整個專案的「家」。</p>
+      <ul><li>存放專案的目的、範圍、截止日和進度紀錄</li><li>每個目標有自己的專屬資料夾，相關檔案都歸在這裡</li><li>這是 Muse 和其他 AI（如 Claude、ChatGPT 的 Project）最不一樣的地方：Muse 沒有叫 Project 的按鈕，目標層就是它的專案本體</li></ul>
+      <div class="entry"><div><b>電腦版入口</b>左側邊欄的 Goals 區，點目標名稱進入；或按 Cmd+K 搜尋目標名稱。</div><div><b>手機版入口</b>打開側邊選單 → Goals，點進目標查看描述與進度。</div></div>
+      <p class="example"><b>假設實例：</b>假設你正在籌辦一場「社區手作市集」，可以拆成兩個目標 —「市集籌辦」（三個月後舉行、目標找齊 40 個攤位）和「歷屆參加者名單整理」（把過去幾場活動的報名名單合併成一份）。兩個目標分開，進度和檔案就不會混在一起。</p>
+      <p class="todo"><strong>你要做的事：</strong>新專案開始時，先說一句「幫我為這件事建立一個目標」，並講清楚目的和截止日。之後所有工作都掛在這個目標底下。</p>
+    </article>
+
+    <article class="layer" id="layer2">
+      <div class="layer-head"><span class="layer-no" style="background:#0f766e">2</span><div><h3>側聊層 Side Chats — 工作線</h3><p class="meta">回答：現在正在做哪一件具體的事？</p></div></div>
+      <p class="metaphor">比喻：助理的每一本工作筆記本，一本只記一件事。</p>
+      <ul><li>主聊天室是「總機／分流站」，什麼都可以先在那裡問</li><li>側聊是從主線分出去的專門對話，有自己的紀錄，不會污染主聊天室</li><li>一個側聊只做一件明確的事，做完就結案，不要無限延伸</li></ul>
+      <div class="entry"><div><b>電腦版入口</b>左側邊欄的對話列表；點「新增側聊」開新工作線，點舊的側聊名稱切換回去。</div><div><b>手機版入口</b>側邊選單裡的對話列表切換；或點新增對話按鈕開新的側聊。</div></div>
+      <p class="example"><b>假設實例：</b>同一個市集專案開了三條側聊 —「場地與攤位名單」「攤主聯絡與確認」「參加者報名彙整」。三種資料、三種做法分開談，才不會越聊越亂。</p>
+      <p class="todo"><strong>你要做的事：</strong>開側聊時，標題直接寫工作內容（例如「攤位名單核對」），第一句先講目標和範圍。好奇的問題不要丟進執行中的側聊，見下方協作規則第 3 條。</p>
+    </article>
+
+    <article class="layer" id="layer3">
+      <div class="layer-head"><span class="layer-no" style="background:#b45309">3</span><div><h3>檔案層 Files — 唯一真相</h3><p class="meta">回答：最後的成果和正確數字，到底以哪一份為準？</p></div></div>
+      <p class="metaphor">比喻：公司的正式檔案櫃。對話是討論，檔案才是定案。</p>
+      <ul><li>試算表、文件、簡報、做好的網頁，都屬於這一層</li><li>Muse 回答精確數字時，應該回頭讀檔案，而不是憑對話印象</li><li>對話會被壓縮、會忘，但檔案不會 — 所以重要的結論一定要落到檔案</li></ul>
+      <div class="entry"><div><b>電腦版入口</b>進入目標後看它的專屬資料夾；或到 Library 查看所有文件與成品。</div><div><b>手機版入口</b>側邊選單 → Library → 文件／Artifacts，點開即可查看。</div></div>
+      <p class="example"><b>假設實例：</b>場地與合作單位主表共 80 筆，對帳結果是 62 筆已確認合作＋5 筆候補＋3 筆婉拒＋10 筆待回覆＝80。這個對帳就是靠檔案，而不是靠誰記得聊天內容。</p>
+      <p class="todo"><strong>你要做的事：</strong>每做完一個段落，說一句「幫我總結，寫進檔案」。數字有變動時，要求註明改了哪個檔案、改了幾筆。</p>
+    </article>
+
+    <article class="layer" id="layer4">
+      <div class="layer-head"><span class="layer-no" style="background:#7c3aed">4</span><div><h3>記憶層 Memory — 免重講的背景</h3><p class="meta">回答：哪些事講過一次，以後就不用再講？</p></div></div>
+      <p class="metaphor">比喻：助理腦子裡記住的「你的習慣與已定的規則」。</p>
+      <ul><li>存放你的偏好、已做過的決定、固定規則和重要背景（存在 MEMORY 檔案裡）</li><li>它跨對話、跨側聊共用：在 A 側聊定的規則，B 側聊也適用</li><li>只適合放「決定和規則」，不適合放過程中的來回討論，那些留在側聊就好</li></ul>
+      <div class="entry"><div><b>電腦版入口</b>點聊天欄上方中央 Muse 的頭像 → 右邊跳出狀態畫面 → 點 <strong>Identity</strong> 分頁 → 打開 MEMORY 檔案直接看或改。設定裡的 Data controls 是匯入／匯出記憶用的，不是平常查看的地方。</div><div><b>手機版入口</b>同樣點頭像進 Identity 查看；更簡單的方法是直接在對話裡說「你對這個市集記了什麼？」或「幫我記住這條規則」，由 Muse 幫你查或寫入。</div></div>
+      <p class="example"><b>假設實例：</b>整理參加者名單時定的三條合併規則一直留在記憶裡：較新的報名資料為主、缺的用舊的補；同名但電話不同視為不同人；不確定的單獨列出。之後每次合併都照這三條，不用重講。</p>
+      <p class="todo"><strong>你要做的事：</strong>定下長期規則時，明確說「幫我記住」。發現 Muse 記錯了，也直接說「把那條改掉」，不要將就。</p>
+    </article>
+
+    <article class="layer" id="layer5">
+      <div class="layer-head"><span class="layer-no" style="background:#be3455">5</span><div><h3>總覽層 Spaces / 儀表板 — 一眼看進度</h3><p class="meta">回答：現在全部事情的進度到哪？什麼在等我決定？</p></div></div>
+      <p class="metaphor">比喻：牆上的進度白板。不用翻對話，站遠一點就看得到全貌。</p>
+      <ul><li>做好的網頁、儀表板、情報站都放在 Spaces 裡，統稱 Artifacts</li><li>適合放「需要隨時打開看」的東西：待決事項、進度總表、整理好的成果頁</li><li>它顯示的是整理過的結論，不是即時聊天內容；內容更新要靠 Muse 寫回或你請它更新</li></ul>
+      <div class="entry"><div><b>電腦版入口</b>左側邊欄下方的 <strong>SPACES</strong> 區，點儀表板名稱打開；沒看到就到 <strong>Library → Artifacts</strong> 找；最快是按 <strong>Cmd+K</strong> 打名稱搜尋打開。</div><div><b>手機版入口</b>側邊面板的 SPACES 區，或下方 <strong>Library → Artifacts</strong>。若 App 是舊版，SPACES 區不會出現、只在 Library 裡，更新 App 後就會出現。</div></div>
+      <p class="example"><b>假設實例：</b>「市集籌辦儀表板」把所有待辦集中在一頁，其中「等你決定」的區塊最重要 — 例如第一波先通知 50 位參加者的名單要不要照案通過、10 筆待回覆的場地要不要再追一次，都列在上面，不用回頭翻對話。</p>
+      <p class="todo"><strong>你要做的事：</strong>專案一多，就請 Muse 做一個儀表板，並約定好你最想先看到哪一區（多數人是「等我決定的事」）。</p>
+    </article>
+
+    <article class="layer" id="layer6">
+      <div class="layer-head"><span class="layer-no" style="background:#15803d">6</span><div><h3>排程層 Schedules — 自動盯著的鬧鐘</h3><p class="meta">回答：哪些事不用我催，它會自己定期去做？</p></div></div>
+      <p class="metaphor">比喻：助理行事曆上寫好的例行工作。</p>
+      <ul><li>定期檢查、每日同步、到點提醒，都屬於這一層</li><li>適合「重複、規則清楚」的事：例如每天同步進度、每週檢查一次新消息</li><li>不適合需要臨場判斷的大事 — 那種還是回到側聊裡討論</li></ul>
+      <div class="entry"><div><b>電腦版入口</b>在對話裡直接交代「每天／每週幫我做……」即可建立；要查看或修改時，請 Muse 列出目前的排程給你確認。</div><div><b>手機版入口</b>一樣在對話裡交代或詢問即可，不需要自己去找設定頁面。</div></div>
+      <p class="example"><b>假設實例：</b>每日同步會把最新確認結果寫回場地與攤位主表，再更新籌辦儀表板 — 你早上打開儀表板，看到的就是昨天整理好的狀態。</p>
+      <p class="todo"><strong>你要做的事：</strong>交代排程時講清楚三件事：多久一次、要做什麼、做完要回報到哪裡（對話、檔案還是儀表板）。</p>
+    </article>
+  </section>
+
+  <section id="example-project">
+    <h3 class="sec">實例走一遍：假設你籌辦一場社區手作市集</h3>
+    <p class="sub">下面是一個假設的通用例子，不需要任何背景知識。一個專案從開始到結束，大致會經歷「籌備 → 聯絡確認 → 報名整理 → 通知宣傳 → 活動執行 → 結案整理」幾個階段；對照這張表，你就知道每個階段的東西該放在哪一層、現在進行到哪個狀態。</p>
+    <table class="map-table">
+      <thead><tr><th>層</th><th>這個市集裡是什麼</th><th>關鍵內容／目前狀態</th></tr></thead>
+      <tbody>
+        <tr><td data-l="層"><strong>目標</strong></td><td data-l="內容">市集籌辦＋歷屆參加者名單整理，兩個目標</td><td data-l="關鍵">市集三個月後舉行；目標 40 個攤位、100 位參加者</td></tr>
+        <tr><td data-l="層"><strong>側聊</strong></td><td data-l="內容">場地與攤位名單／攤主聯絡與確認／參加者報名彙整，三條工作線</td><td data-l="關鍵">籌備、聯絡、報名三種工作分開做，互不干擾</td></tr>
+        <tr><td data-l="層"><strong>檔案</strong></td><td data-l="內容">場地與合作單位主表、攤主主表、參加者報名統整表</td><td data-l="關鍵">合作單位 80 筆（62 已確認＋5 候補＋3 婉拒＋10 待回覆）；參加者合併 320 人次、可聯絡 260 人</td></tr>
+        <tr><td data-l="層"><strong>記憶</strong></td><td data-l="內容">三條名單合併規則＋通知前注意事項</td><td data-l="關鍵">其中一批舊名單的聯絡方式未再確認，寄通知前要先抽查</td></tr>
+        <tr><td data-l="層"><strong>總覽</strong></td><td data-l="內容">市集籌辦儀表板</td><td data-l="關鍵">待決事項集中一頁，先看「等你決定」：例如第一波先通知的 50 人名單</td></tr>
+        <tr><td data-l="層"><strong>排程</strong></td><td data-l="內容">每日同步＋每週進度提醒</td><td data-l="關鍵">當天確認結果寫回主表，再更新儀表板；接近活動日自動提醒未完成事項</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><strong>用階段來看這個專案：</strong>籌備期先建目標和場地清單（目標層＋檔案層）→ 聯絡期用側聊逐一確認攤主（側聊層）→ 報名期合併參加者名單並套用記憶裡的規則（記憶層）→ 宣傳期從儀表板確認要通知誰（總覽層）→ 執行與結案期靠排程提醒和每日同步收尾（排程層）。每個階段狀態一變，就寫回檔案和儀表板，下一個階段才接得準。</div>
+  </section>
+
+  <section>
+    <h3 class="sec">長期協作的五條規則（最重要的一段）</h3>
+    <p class="sub">專案會亂，通常不是 Muse 記性不好，而是工作都塞在同一層。照這五條分，你就不會混淆。</p>
+    <div class="rules">
+      <div class="rule"><span class="big">01</span><div><h4>一個專案 ＝ 一個目標 ＋ 多個側聊</h4><p>不要把一個側聊當成整個專案。<span class="bad">反例：把場地、攤主、參加者全塞在同一個聊天室</span>，聊到後面連 Muse 都分不清哪個數字是哪一份的。</p></div></div>
+      <div class="rule"><span class="big">02</span><div><h4>一個側聊，只做一件明確的事</h4><p>開頭先講目標和範圍；先跑小量試點（例如先做 30 筆），你確認做法對了，再跑全量。做完就結案，新工作開新側聊。</p></div></div>
+      <div class="rule"><span class="big">03</span><div><h4>好奇的分支，要分流</h4><p>好奇心強、問題會一直長分支，很正常，但要分地方問：執行中的問題留在該側聊；純好奇、探索性的問題去主聊天室或另開一個「探索」側聊。問出結論後，說一句「把這個結論寫進目標／檔案」，分支才不會白問，也不會弄亂正在執行的工作。</p></div></div>
+      <div class="rule"><span class="big">04</span><div><h4>做完一個段落，做三件事</h4><p>① 請 Muse 總結一次 ② 寫進檔案 ③ 更新儀表板。做到這三件，之後換任何側聊、甚至換一個 AI，都能馬上接上，不用靠誰的記性。</p></div></div>
+      <div class="rule"><span class="big">05</span><div><h4>數字永遠要對帳</h4><p>總數要對得回原始筆數（例如 62＋5＋3＋10＝80）。對帳能抓到真正的錯誤：例如清單一度寫成 82 筆，對帳後發現有 2 筆重複，更正為 80 筆。</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h3 class="sec">同時用好幾個 AI？記憶要這樣管</h3>
+    <p class="sub">Muse、Claude、ChatGPT 的內部記憶彼此不互通，各記各的一定會越記越歪。原則是：<strong>檔案為主、AI 記憶為輔、對話只是過程。</strong>每個專案留一份「可攜式主檔」，換 AI 時直接貼給它讀，不要叫它憑印象回想。</p>
+    <pre class="template" id="tpl"># 專案主檔（範本）
+目的：這件事為什麼做、做到哪算完成
+關鍵數字：最重要的幾個數字（註明日期）
+已決定：已經拍板的事，一條一行
+待決定：還在等誰決定什麼
+固定規則：每次都要遵守的做法
+檔案位置：主表、文件、儀表板分別在哪裡
+最後更新：YYYY-MM-DD，改了什麼</pre>
+    <button class="btn" id="copyBtn" type="button">複製這份主檔範本</button>
+    <span id="copyMsg" style="margin-left:10px;color:var(--teal);font-weight:700"></span>
+  </section>
+
+  <section class="faq">
+    <h3 class="sec">常見疑問</h3>
+    <details><summary>對話太長，Muse 會不會忘記？</summary><p>會，它跟其他 AI 一樣有上限，太長會自動摘要，摘要可能漏細節。它的解法是三層備份：對話記最近的、記憶記決定和規則、檔案記精確數字。前提是你有請它把重要的事寫進檔案和記憶；只講過一次又沒寫下來的事，換個側聊它就可能要回頭翻原文，不保證找得到。</p></details>
+    <details><summary>側聊可以當 Project 用嗎？</summary><p>一半可以：一個側聊當一條工作線，完全正確。不行的是把整個專案塞進一個側聊。正確對照是 — Claude／ChatGPT 的 Project ≈ Muse 的「目標＋它的資料夾」；Project 裡的一次對話 ≈ 一條側聊。</p></details>
+    <details><summary>側聊之間，Muse 看得到彼此的內容嗎？</summary><p>不會自動看到全文。側聊之間靠「記憶」和「檔案」搭橋，所以重要的結論一定要寫進這兩層，只留在某個側聊裡的內容，另一個側聊不一定知道。</p></details>
+    <details><summary>我只是一般使用者，需要懂六層嗎？</summary><p>不需要。第一部分那樣用就很好。等你開始同時做好幾件事、或同一件事做了好幾週還沒結束，再回來看第二部分就好。</p></details>
+  </section>
+
+  <section id="start">
+    <h3 class="sec">開始清單：照著做一次就會了</h3>
+    <div class="checklist"><ol style="margin:0;padding-left:22px">
+      <li><strong>今天：</strong>從 20 個例子裡挑一件你真的需要的事，直接照那句話跟 Muse 說。</li>
+      <li><strong>講一次就好：</strong>把一個你常重複講的偏好，說「幫我記住」。</li>
+      <li><strong>有專案時：</strong>先建一個目標，再開第一條側聊，只做一件小事試跑。</li>
+      <li><strong>做完時：</strong>說「幫我總結、寫進檔案」，有儀表板就一起更新。</li>
+      <li><strong>找不到東西時：</strong>電腦按 Cmd+K 搜尋，手機開 Library，或直接問 Muse。</li>
+    </ol></div>
+  </section>
+
+  <section class="invite" id="invite" aria-label="Muse 邀請碼">
+    <p class="invite-label">想自己試試看 Muse？</p>
+    <h3>看完這份說明，想註冊 Muse 的話<br>可以用 Morris 的邀請碼</h3>
+    <p>如果你覺得這份由 Morris 與小風一起整理出來的說明對你有幫助，註冊時歡迎使用下面的邀請碼，就當作給我們的一點支持。</p>
+    <div class="invite-code-box">
+      <span class="invite-code" id="inviteCode">F1RVBF</span>
+      <button class="btn" id="copyInviteBtn" type="button">複製邀請碼</button>
+    </div>
+    <span class="invite-msg" id="inviteMsg" aria-live="polite"></span>
+    <div class="invite-actions">
+      <a class="btn" href="https://muse.ai/join" target="_blank" rel="noopener">前往 muse.ai/join 註冊 →</a>
+      <a class="btn secondary" href="https://muse.ai/join" target="_blank" rel="noopener">https://muse.ai/join</a>
+    </div>
+    <div class="invite-steps">
+      <strong>怎麼使用：</strong>
+      <ol>
+        <li>先點上面的連結，到 muse.ai/join 註冊並加入 Muse。</li>
+        <li>加入後的 48 小時內，到 Muse 的「設定」裡兌換邀請碼 <strong>F1RVBF</strong>。</li>
+        <li>兌換成功後，你和邀請人雙方都能各自獲得 10 億枚 Muse 代幣。</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="credit" role="contentinfo" aria-label="協作整理署名">
+    <p class="credit-label">協作整理</p>
+    <p class="credit-main">本頁由 <strong>Morris</strong> 與 <strong>Muse AI（小風）</strong> 一起協作整理</p>
+    <p class="credit-sub">Morris 提出真實使用經驗與問題，小風負責架構說明、內容整理與本頁製作。</p>
+  </div>
+
+  <footer>這一頁是寫給第一次接觸 Muse 的人看的入門說明（第三版）。20 項常見需求為依功能推估的分類，非官方統計排名；介面入口位置可能隨版本更新微調，找不到時以 Cmd+K 搜尋或直接詢問 Muse 為準。</footer>
+</div>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.filters button');
+  var cases=document.querySelectorAll('.case');
+  var titles=document.querySelectorAll('.group-title');
+  btns.forEach(function(b){ b.addEventListener('click',function(){
+    btns.forEach(function(x){x.classList.remove('active')}); b.classList.add('active');
+    var f=b.getAttribute('data-f');
+    cases.forEach(function(c){ c.hidden = !(f==='all'||c.getAttribute('data-cat')===f); });
+    titles.forEach(function(t){
+      var g=t.getAttribute('data-group'); var any=false;
+      cases.forEach(function(c){ if(c.getAttribute('data-cat')===g && !c.hidden) any=true; });
+      t.style.display = any?'':'none';
+    });
+  });});
+  var copyBtn=document.getElementById('copyBtn');
+  copyBtn.addEventListener('click',function(){
+    var txt=document.getElementById('tpl').innerText;
+    var msg=document.getElementById('copyMsg');
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){msg.textContent='已複製，去貼到你的文件裡吧。';},function(){msg.textContent='複製失敗，請長按範本手動選取。';});
+    } else { msg.textContent='請長按範本手動選取複製。'; }
+  });
+  var copyInviteBtn=document.getElementById('copyInviteBtn');
+  if(copyInviteBtn){
+    copyInviteBtn.addEventListener('click',function(){
+      var code=document.getElementById('inviteCode').innerText.trim();
+      var imsg=document.getElementById('inviteMsg');
+      function done(){ imsg.textContent='已複製邀請碼 F1RVBF，註冊後記得在 48 小時內到「設定」兌換。'; copyInviteBtn.textContent='已複製 ✓'; setTimeout(function(){copyInviteBtn.textContent='複製邀請碼';},2200); }
+      function fail(){ imsg.textContent='複製失敗，請手動選取邀請碼 F1RVBF。'; }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).then(done,fail);
+      } else {
+        var ta=document.createElement('textarea'); ta.value=code; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy')?done():fail(); }catch(e){ fail(); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7fd29f4b6f494a4781f102c5f8531039"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
