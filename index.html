@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Muse 六層協作架構 — 新手完全指南</title>
+<title>我定標準，Muse 定期照標準更新 — 新手指南</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -146,439 +146,254 @@
 </style>
 </head>
 <body>
+<style>
+  .std{display:grid;gap:8px;margin-top:12px}
+  .std div{background:var(--surface2);border-radius:12px;padding:10px 14px;font-size:14.5px}
+  .std b{display:block;font-size:12.5px;letter-spacing:.06em;color:var(--teal);margin-bottom:2px}
+  .std div.ask{background:var(--amber-bg)} .std div.ask b{color:var(--amber)}
+  .case .say{margin-top:12px}
+</style>
 <div class="wrap hero">
-  <h1>Muse 不是聊天機器人，<br>是一位<em>會記得你</em>的助理</h1>
-  <p class="lead">很多人第一次用 AI，以為就是「問一句、答一句」。Muse 不一樣：它有自己的記憶、檔案和工作桌，你交代過的事不用每次重講，交辦到一半的工作下次還接得上。這一頁用最白話的方式，帶你認識它怎麼運作、你該怎麼跟它合作。</p>
+  <h1>我定標準，Muse 定期照標準更新，<br><em>我不用管理、不用介入</em></h1>
+  <p class="lead">這是我實際用 Muse 的核心方法：先把自己的喜好標準講清楚、教給它一次，之後它定期照標準自動更新網站、自動檢查、自動整理。我不用管理這些網站，也不用每天介入；只有需要我做決定時，它才會來找我。這一頁全部是真的跑起來的經驗，內容已匿名化，只講做法，不講個人資料。</p>
   <div class="analogy">
-    <div><b>把它想成一位真人助理</b><p>真人助理會有：要完成的目標、跟你討論事情的對話、工作成果的文件、記在腦子裡的你的習慣、牆上的進度白板，還有行事曆上的定期提醒。Muse 的「六層架構」就是這六樣東西。</p></div>
-    <div><b>這頁分兩部分，看你是哪一種人</b><p><strong>第一部分</strong>給所有人：平常日子怎麼用最省力，附 20 個最常見的例子。<strong>第二部分</strong>給有專案的人：六層架構完整說明、電腦與手機入口、長期不混亂的合作方法。</p></div>
+    <div><b>重點只有兩件事</b><p>一、我的喜好標準：內容怎麼篩、版面長什麼樣、什麼情況通知我、查不到怎麼辦、哪些決定不能替我做。二、不用我介入：標準教好之後，定期更新和檢查全部自動跑。</p></div>
+    <div><b>怎麼看這一頁</b><p>先看「標準有五種」，再挑有興趣的例子看我怎麼定標準、怎麼交代一次、之後它自動做什麼。最後有我用過覺得好用的技能，可以直接複製安裝指令。</p></div>
   </div>
 </div>
 
 <nav class="jump"><div class="wrap">
-  <a class="primary" href="#part1">第一部分・日常助理</a>
-  <a href="#cases">20 個常見例子</a>
-  <a href="#part2">第二部分・專案協作</a>
-  <a href="#layers">六層逐層說明</a>
-  <a href="#example-project">通用專案實例</a>
-  <a href="#skills">我裝過的 Skill</a>
-  <a href="#start">開始清單</a>
+  <a class="primary" href="#standards">標準有五種</a>
+  <a href="#examples">實際例子</a>
+  <a href="#deploy">一句話做網站</a>
+  <a href="#skills">好用的技能（可複製）</a>
+  <a href="#own-skills">做成專屬技能</a>
+  <a href="#rules">怎麼教標準</a>
   <a href="#invite">用邀請碼註冊 Muse</a>
 </div></nav>
 
 <div class="wrap">
-  <!-- ================= PART 1 ================= -->
-  <div class="part part-1" id="part1">
-    <div class="kicker">PART 1 — FOR EVERYONE</div>
-    <h2>第一部分：給一般人，當你的個人助理用</h2>
-    <p>你不需要懂任何架構，也不用學指令。就像跟助理說話一樣，用平常講話的方式交代事情就好。這一部分講日常怎麼用最省力。</p>
-    <div class="who"><span>適合：第一次用 AI 的人</span><span>適合：只想處理生活雜事的人</span><span>閱讀時間：約 5 分鐘</span></div>
-  </div>
 
-  <section>
-    <h3 class="sec">日常使用，只有三步</h3>
-    <p class="sub">不用先想好完美的問法。先說你要的結果，細節不夠 Muse 會反問你；做完不滿意，直接說哪裡要改就好。</p>
-    <div class="steps">
-      <div class="step"><i>1</i><b>用說的交代結果</b><p>不要只丟一個問題，說清楚「要做什麼、給誰用、有什麼限制」。例如預算、日期、人數，都是關鍵資訊。</p></div>
-      <div class="step"><i>2</i><b>先看草稿，再決定</b><p>寄信、訂位、花錢這類動作，Muse 會先給你預覽確認，不會自己就送出去。你點頭了才執行。</p></div>
-      <div class="step"><i>3</i><b>好用的背景，叫它記住</b><p>像是「我不吃香菜」「報告都用繁體中文」，講一次並說「幫我記住」，以後就不用每次重講。</p></div>
-    </div>
-    <div class="note"><strong>一個觀念先講清楚：</strong>下面 20 項是依照 Muse 內建功能推估的常見需求分類，不是官方公布的用戶統計排名。順序不代表名次，目的是讓你一看就知道「原來這種事也可以交給它」。</div>
-  </section>
-
-  <section id="cases">
-    <h3 class="sec">一般人最常請 Muse 幫忙的 20 件事</h3>
-    <p class="sub">每一項都有一個可以直接照著說的例子。你不用背，看到哪一件跟你有關，就照那句話的講法開口就好。</p>
-    <div class="filters" role="group" aria-label="篩選案例">
-      <button class="active" data-f="all">全部 20 項</button>
-      <button data-f="life">生活與時間</button>
-      <button data-f="work">文件與工作</button>
-      <button data-f="money">消費與旅行</button>
-      <button data-f="create">創作與自我照顧</button>
-    </div>
-
-    <div class="group-title" data-group="life">生活與時間 — 每天都會碰到的事</div>
-    <div class="grid20">
-      <article class="case" data-cat="life"><div class="case-head"><span class="num">1</span><h4>收信、回信、整理信箱</h4></div><p class="say">「幫我找出還沒回的邀請信，幫我回一封婉拒信，語氣客氣一點。」</p><p class="does">先把符合的信撈出來給你看，再寫好回信草稿，你確認後才寄出，不會自己亂回。</p></article>
-      <article class="case" data-cat="life"><div class="case-head"><span class="num">2</span><h4>行事曆和約時間</h4></div><p class="say">「幫我找下週三下午，三個人都空的時間。」</p><p class="does">對照大家有空的時段，找出交集，提出 2–3 個選項給你挑，挑好再幫你發邀請。</p></article>
-      <article class="case" data-cat="life"><div class="case-head"><span class="num">6</span><h4>找餐廳、訂位、叫外送、買菜</h4></div><p class="say">「附近有沒有可以帶貓去的咖啡廳？順便幫我列今晚煮湯要買的菜。」</p><p class="does">依地點、營業時間和評價找店，也能把食譜直接變成一份買菜清單。</p></article>
-      <article class="case" data-cat="life"><div class="case-head"><span class="num">15</span><h4>找地點、查地圖和交通</h4></div><p class="say">「從中山站走過去要幾分鐘？開車會不會塞？」</p><p class="does">算步行、開車或大眾運輸的時間和路線，告訴你哪種方式最穩妥。</p></article>
-      <article class="case" data-cat="life"><div class="case-head"><span class="num">17</span><h4>提醒和定期檢查</h4></div><p class="say">「每週幫我檢查一次有沒有新進展；我那班飛機有延誤就告訴我。」</p><p class="does">把一次性的交代變成定期工作，到時間自己去查，有變化才來提醒你。</p></article>
-      <article class="case" data-cat="life"><div class="case-head"><span class="num">18</span><h4>聯絡人和發訊息</h4></div><p class="say">「幫我發訊息給對方，確認明天的時間有沒有變。」</p><p class="does">先把訊息內容寫給你看，你說可以，它才從你的帳號送出。</p></article>
-    </div>
-
-    <div class="group-title" data-group="work">文件與工作 — 把雜亂變整齊</div>
-    <div class="grid20">
-      <article class="case" data-cat="work"><div class="case-head"><span class="num">3</span><h4>寫文件、簡報、試算表</h4></div><p class="say">「把這份名單整理成可以寄出的表格，缺的欄位標出來。」</p><p class="does">把散亂的資料整理成正式文件或表格，缺資料的地方會標記，不會自己編一個填上去。</p></article>
-      <article class="case" data-cat="work"><div class="case-head"><span class="num">4</span><h4>查資料、做研究、整理重點</h4></div><p class="say">「幫我比較三家飯店的價格和位置，整理成一頁給我看。」</p><p class="does">去查真正的資料來源，再把差異整理成你一眼能決定的重點，並附上出處。</p></article>
-      <article class="case" data-cat="work"><div class="case-head"><span class="num">9</span><h4>學習、翻譯和解釋</h4></div><p class="say">「用中文解釋什麼是 CPM，舉一個生活化的例子。」</p><p class="does">把難懂的名詞翻成白話，還能依你的程度調整深淺，不懂可以一直追問。</p></article>
-      <article class="case" data-cat="work"><div class="case-head"><span class="num">10</span><h4>寫作、潤稿、寫信和想文案</h4></div><p class="say">「幫我把這段邀請寫得客氣一點，但不要太 formal。」</p><p class="does">保留你的意思，只調整語氣和順暢度；也能一次給你兩三種版本挑。</p></article>
-      <article class="case" data-cat="work"><div class="case-head"><span class="num">16</span><h4>開會記錄和待辦追蹤</h4></div><p class="say">「把這段會議錄音整理成：決定了什麼、誰負責、什麼時候要交。」</p><p class="does">把錄音或筆記變成清楚的結論和待辦清單，會後就不用再猜誰要做什麼。</p></article>
-      <article class="case" data-cat="work"><div class="case-head"><span class="num">19</span><h4>整理筆記和知識庫</h4></div><p class="say">「把我散在各處的筆記，整理成一個主題。」</p><p class="does">把不同地方的筆記彙整、去重、分類，變成一份之後找得到、用得上的資料。</p></article>
-    </div>
-
-    <div class="group-title" data-group="money">消費與旅行 — 要花錢的事，先幫你算清楚</div>
-    <div class="grid20">
-      <article class="case" data-cat="money"><div class="case-head"><span class="num">5</span><h4>旅行規劃和訂票訂房</h4></div><p class="say">「幫我排三天兩夜的行程，順便看機票，預算先抓一萬五。」</p><p class="does">把行程、交通和住宿排在一起比較，訂之前會把總價和條件講清楚給你確認。</p></article>
-      <article class="case" data-cat="money"><div class="case-head"><span class="num">7</span><h4>網購和比價</h4></div><p class="say">「找一台適合剪片的筆電，預算三萬內，幫我比三台。」</p><p class="does">依你的用途和預算找真正的商品，比較價格和規格差異，不會只丟一個連結給你。</p></article>
-      <article class="case" data-cat="money"><div class="case-head"><span class="num">8</span><h4>記帳和預算</h4></div><p class="say">「這個月外食花了多少？幫我做下個月的預算。」</p><p class="does">先把實際花費整理出來，再依你的收入和目標排出下個月的分配。</p></article>
-      <article class="case" data-cat="money"><div class="case-head"><span class="num">20</span><h4>日常問答和幫忙做決定</h4></div><p class="say">「這兩個方案選哪一個比較划算？幫我把差別列出來。」</p><p class="does">不只給答案，會把兩個選項的成本、風險和適合情境攤開，讓你自己做最後決定。</p></article>
-    </div>
-
-    <div class="group-title" data-group="create">創作與自我照顧 — 進階一點，但一樣是說了就做</div>
-    <div class="grid20">
-      <article class="case" data-cat="create"><div class="case-head"><span class="num">11</span><h4>社群和廣告投放</h4></div><p class="say">「幫我把這支 IG 貼文拿去投廣告，目標是讓人完成報名。」</p><p class="does">把你的一句話翻成廣告設定（預算、期間、對象），先做暫停的草稿給你預覽，你同意才會花錢。</p></article>
-      <article class="case" data-cat="create"><div class="case-head"><span class="num">12</span><h4>做網站、小工具和儀表板</h4></div><p class="say">「做一個可以點的進度表給我看，不要只有文字。」</p><p class="does">把資料做成像這一頁一樣的網頁，你可以直接點、可以直接傳給別人看。</p></article>
-      <article class="case" data-cat="create"><div class="case-head"><span class="num">13</span><h4>整理照片、做播客和語音摘要</h4></div><p class="say">「把本週重點做成五分鐘的語音版，我開車的時候聽。」</p><p class="does">把文字重點寫成講稿再唸出來，或幫你從照片庫裡找出指定的照片。</p></article>
-      <article class="case" data-cat="create"><div class="case-head"><span class="num">14</span><h4>健康、運動和睡眠</h4></div><p class="say">「看我這週的睡眠和運動有沒有達標，哪一天最差？」</p><p class="does">讀你手機或手錶同步的健康資料，整理成趨勢，而不是只報一個數字。</p></article>
-    </div>
-
-    <div class="note"><strong>給一般人的三個省力習慣：</strong>① 一次把限制講清楚（預算、日期、對象），來回就少一半。② 重要的偏好說「幫我記住」。③ 做到一半想改方向，直接說「停一下，我想先改成……」，不用重開一個對話。</div>
-  </section>
-
-  <!-- ================= PART 2 ================= -->
-  <div class="part part-2" id="part2">
-    <div class="kicker">PART 2 — FOR PROJECTS</div>
-    <h2>第二部分：給自由工作者、創業者與有專案的人</h2>
-    <p>當你的工作不是「問完就結束」，而是一件會持續好幾週、有很多檔案和決定的事，光靠聊天室一定會亂。這一部分把六層架構逐層拆開：每一層是什麼、入口在哪、以及怎麼長期合作才不會混淆。</p>
-    <div class="who"><span>適合：接案者 / 創業者</span><span>適合：同時跑 2 個以上專案的人</span><span>適合：想和其他 AI 交換工作的人</span></div>
-  </div>
-
-  <section>
-    <h3 class="sec">先看全圖：六層各管一件事</h3>
-    <p class="sub">點任何一層，會跳到它的詳細說明。記住一句話就好：<strong>目標是專案本體，側聊是工作線，檔案是唯一真相，記憶是免重講的背景，總覽是一眼看進度的地方，排程是自動幫你盯著的鬧鐘。</strong></p>
-    <div class="stack">
-      <a href="#layer1"><span class="dot" style="background:#1d6fb8"></span><b>1 目標層 Goals</b><span>為什麼做・做到哪・何時完成</span></a>
-      <a href="#layer2"><span class="dot" style="background:#0f766e"></span><b>2 側聊層 Side Chats</b><span>一條一條的工作線</span></a>
-      <a href="#layer3"><span class="dot" style="background:#b45309"></span><b>3 檔案層 Files</b><span>最後留下的成果與真相</span></a>
-      <a href="#layer4"><span class="dot" style="background:#7c3aed"></span><b>4 記憶層 Memory</b><span>不用每次重講的背景與規則</span></a>
-      <a href="#layer5"><span class="dot" style="background:#be3455"></span><b>5 總覽層 Spaces / 儀表板</b><span>一眼看全部進度</span></a>
-      <a href="#layer6"><span class="dot" style="background:#15803d"></span><b>6 排程層 Schedules</b><span>定期檢查與提醒</span></a>
-    </div>
-    <div class="note"><strong>找不到入口時的萬用方法：</strong>電腦版按 <strong>Cmd+K</strong>（Windows 是 Ctrl+K）搜尋名稱直接打開；或直接在對話裡問 Muse「某某東西在哪裡／幫我打開」，它會帶你去。手機版先打開左側的側邊選單，大部分入口都在那裡和 Library 裡面。</div>
-  </section>
-
-  <section id="layers">
-    <h3 class="sec">六層逐層說明</h3>
-    <p class="sub">每一層都用同樣的格式講：是什麼、負責什麼、電腦版入口、手機版入口、實例、你該做的事。看完一層，就懂一層。</p>
-
-    <article class="layer" id="layer1">
-      <div class="layer-head"><span class="layer-no" style="background:#1d6fb8">1</span><div><h3>目標層 Goals — 專案本體</h3><p class="meta">回答：為什麼做？做到哪算完成？什麼時候要交？</p></div></div>
-      <p class="metaphor">比喻：專案的任務書，也是整個專案的「家」。</p>
-      <ul><li>存放專案的目的、範圍、截止日和進度紀錄</li><li>每個目標有自己的專屬資料夾，相關檔案都歸在這裡</li><li>這是 Muse 和其他 AI（如 Claude、ChatGPT 的 Project）最不一樣的地方：Muse 沒有叫 Project 的按鈕，目標層就是它的專案本體</li></ul>
-      <div class="entry"><div><b>電腦版入口</b>左側邊欄的 Goals 區，點目標名稱進入；或按 Cmd+K 搜尋目標名稱。</div><div><b>手機版入口</b>打開側邊選單 → Goals，點進目標查看描述與進度。</div></div>
-      <p class="example"><b>假設實例：</b>假設你正在籌辦一場「社區手作市集」，可以拆成兩個目標 —「市集籌辦」（三個月後舉行、目標找齊 40 個攤位）和「歷屆參加者名單整理」（把過去幾場活動的報名名單合併成一份）。兩個目標分開，進度和檔案就不會混在一起。</p>
-      <p class="todo"><strong>你要做的事：</strong>新專案開始時，先說一句「幫我為這件事建立一個目標」，並講清楚目的和截止日。之後所有工作都掛在這個目標底下。</p>
-    </article>
-
-    <article class="layer" id="layer2">
-      <div class="layer-head"><span class="layer-no" style="background:#0f766e">2</span><div><h3>側聊層 Side Chats — 工作線</h3><p class="meta">回答：現在正在做哪一件具體的事？</p></div></div>
-      <p class="metaphor">比喻：助理的每一本工作筆記本，一本只記一件事。</p>
-      <ul><li>主聊天室是「總機／分流站」，什麼都可以先在那裡問</li><li>側聊是從主線分出去的專門對話，有自己的紀錄，不會污染主聊天室</li><li>一個側聊只做一件明確的事，做完就結案，不要無限延伸</li></ul>
-      <div class="entry"><div><b>電腦版入口</b>左側邊欄的對話列表；點「新增側聊」開新工作線，點舊的側聊名稱切換回去。</div><div><b>手機版入口</b>側邊選單裡的對話列表切換；或點新增對話按鈕開新的側聊。</div></div>
-      <p class="example"><b>假設實例：</b>同一個市集專案開了三條側聊 —「場地與攤位名單」「攤主聯絡與確認」「參加者報名彙整」。三種資料、三種做法分開談，才不會越聊越亂。</p>
-      <p class="todo"><strong>你要做的事：</strong>開側聊時，標題直接寫工作內容（例如「攤位名單核對」），第一句先講目標和範圍。好奇的問題不要丟進執行中的側聊，見下方協作規則第 3 條。</p>
-    </article>
-
-    <article class="layer" id="layer3">
-      <div class="layer-head"><span class="layer-no" style="background:#b45309">3</span><div><h3>檔案層 Files — 唯一真相</h3><p class="meta">回答：最後的成果和正確數字，到底以哪一份為準？</p></div></div>
-      <p class="metaphor">比喻：公司的正式檔案櫃。對話是討論，檔案才是定案。</p>
-      <ul><li>試算表、文件、簡報、做好的網頁，都屬於這一層</li><li>Muse 回答精確數字時，應該回頭讀檔案，而不是憑對話印象</li><li>對話會被壓縮、會忘，但檔案不會 — 所以重要的結論一定要落到檔案</li></ul>
-      <div class="entry"><div><b>電腦版入口</b>進入目標後看它的專屬資料夾；或到 Library 查看所有文件與成品。</div><div><b>手機版入口</b>側邊選單 → Library → 文件／Artifacts，點開即可查看。</div></div>
-      <p class="example"><b>假設實例：</b>場地與合作單位主表共 80 筆，對帳結果是 62 筆已確認合作＋5 筆候補＋3 筆婉拒＋10 筆待回覆＝80。這個對帳就是靠檔案，而不是靠誰記得聊天內容。</p>
-      <p class="todo"><strong>你要做的事：</strong>每做完一個段落，說一句「幫我總結，寫進檔案」。數字有變動時，要求註明改了哪個檔案、改了幾筆。</p>
-    </article>
-
-    <article class="layer" id="layer4">
-      <div class="layer-head"><span class="layer-no" style="background:#7c3aed">4</span><div><h3>記憶層 Memory — 免重講的背景</h3><p class="meta">回答：哪些事講過一次，以後就不用再講？</p></div></div>
-      <p class="metaphor">比喻：助理腦子裡記住的「你的習慣與已定的規則」。</p>
-      <ul><li>存放你的偏好、已做過的決定、固定規則和重要背景（存在 MEMORY 檔案裡）</li><li>它跨對話、跨側聊共用：在 A 側聊定的規則，B 側聊也適用</li><li>只適合放「決定和規則」，不適合放過程中的來回討論，那些留在側聊就好</li></ul>
-      <div class="entry"><div><b>電腦版入口</b>點聊天欄上方中央 Muse 的頭像 → 右邊跳出狀態畫面 → 點 <strong>Identity</strong> 分頁 → 打開 MEMORY 檔案直接看或改。設定裡的 Data controls 是匯入／匯出記憶用的，不是平常查看的地方。</div><div><b>手機版入口</b>同樣點頭像進 Identity 查看；更簡單的方法是直接在對話裡說「你對這個市集記了什麼？」或「幫我記住這條規則」，由 Muse 幫你查或寫入。</div></div>
-      <p class="example"><b>假設實例：</b>整理參加者名單時定的三條合併規則一直留在記憶裡：較新的報名資料為主、缺的用舊的補；同名但電話不同視為不同人；不確定的單獨列出。之後每次合併都照這三條，不用重講。</p>
-      <p class="todo"><strong>你要做的事：</strong>定下長期規則時，明確說「幫我記住」。發現 Muse 記錯了，也直接說「把那條改掉」，不要將就。</p>
-    </article>
-
-    <article class="layer" id="layer5">
-      <div class="layer-head"><span class="layer-no" style="background:#be3455">5</span><div><h3>總覽層 Spaces / 儀表板 — 一眼看進度</h3><p class="meta">回答：現在全部事情的進度到哪？什麼在等我決定？</p></div></div>
-      <p class="metaphor">比喻：牆上的進度白板。不用翻對話，站遠一點就看得到全貌。</p>
-      <ul><li>做好的網頁、儀表板、情報站都放在 Spaces 裡，統稱 Artifacts</li><li>適合放「需要隨時打開看」的東西：待決事項、進度總表、整理好的成果頁</li><li>它顯示的是整理過的結論，不是即時聊天內容；內容更新要靠 Muse 寫回或你請它更新</li></ul>
-      <div class="entry"><div><b>電腦版入口</b>左側邊欄下方的 <strong>SPACES</strong> 區，點儀表板名稱打開；沒看到就到 <strong>Library → Artifacts</strong> 找；最快是按 <strong>Cmd+K</strong> 打名稱搜尋打開。</div><div><b>手機版入口</b>側邊面板的 SPACES 區，或下方 <strong>Library → Artifacts</strong>。若 App 是舊版，SPACES 區不會出現、只在 Library 裡，更新 App 後就會出現。</div></div>
-      <p class="example"><b>假設實例：</b>「市集籌辦儀表板」把所有待辦集中在一頁，其中「等你決定」的區塊最重要 — 例如第一波先通知 50 位參加者的名單要不要照案通過、10 筆待回覆的場地要不要再追一次，都列在上面，不用回頭翻對話。</p>
-      <p class="todo"><strong>你要做的事：</strong>專案一多，就請 Muse 做一個儀表板，並約定好你最想先看到哪一區（多數人是「等我決定的事」）。</p>
-    </article>
-
-    <article class="layer" id="layer6">
-      <div class="layer-head"><span class="layer-no" style="background:#15803d">6</span><div><h3>排程層 Schedules — 自動盯著的鬧鐘</h3><p class="meta">回答：哪些事不用我催，它會自己定期去做？</p></div></div>
-      <p class="metaphor">比喻：助理行事曆上寫好的例行工作。</p>
-      <ul><li>定期檢查、每日同步、到點提醒，都屬於這一層</li><li>適合「重複、規則清楚」的事：例如每天同步進度、每週檢查一次新消息</li><li>不適合需要臨場判斷的大事 — 那種還是回到側聊裡討論</li></ul>
-      <div class="entry"><div><b>電腦版入口</b>在對話裡直接交代「每天／每週幫我做……」即可建立；要查看或修改時，請 Muse 列出目前的排程給你確認。</div><div><b>手機版入口</b>一樣在對話裡交代或詢問即可，不需要自己去找設定頁面。</div></div>
-      <p class="example"><b>假設實例：</b>每日同步會把最新確認結果寫回場地與攤位主表，再更新籌辦儀表板 — 你早上打開儀表板，看到的就是昨天整理好的狀態。</p>
-      <p class="todo"><strong>你要做的事：</strong>交代排程時講清楚三件事：多久一次、要做什麼、做完要回報到哪裡（對話、檔案還是儀表板）。</p>
-    </article>
-  </section>
-
-  <section id="example-project">
-    <h3 class="sec">實例走一遍：假設你籌辦一場社區手作市集</h3>
-    <p class="sub">下面是一個假設的通用例子，不需要任何背景知識。一個專案從開始到結束，大致會經歷「籌備 → 聯絡確認 → 報名整理 → 通知宣傳 → 活動執行 → 結案整理」幾個階段；對照這張表，你就知道每個階段的東西該放在哪一層、現在進行到哪個狀態。</p>
-    <table class="map-table">
-      <thead><tr><th>層</th><th>這個市集裡是什麼</th><th>關鍵內容／目前狀態</th></tr></thead>
-      <tbody>
-        <tr><td data-l="層"><strong>目標</strong></td><td data-l="內容">市集籌辦＋歷屆參加者名單整理，兩個目標</td><td data-l="關鍵">市集三個月後舉行；目標 40 個攤位、100 位參加者</td></tr>
-        <tr><td data-l="層"><strong>側聊</strong></td><td data-l="內容">場地與攤位名單／攤主聯絡與確認／參加者報名彙整，三條工作線</td><td data-l="關鍵">籌備、聯絡、報名三種工作分開做，互不干擾</td></tr>
-        <tr><td data-l="層"><strong>檔案</strong></td><td data-l="內容">場地與合作單位主表、攤主主表、參加者報名統整表</td><td data-l="關鍵">合作單位 80 筆（62 已確認＋5 候補＋3 婉拒＋10 待回覆）；參加者合併 320 人次、可聯絡 260 人</td></tr>
-        <tr><td data-l="層"><strong>記憶</strong></td><td data-l="內容">三條名單合併規則＋通知前注意事項</td><td data-l="關鍵">其中一批舊名單的聯絡方式未再確認，寄通知前要先抽查</td></tr>
-        <tr><td data-l="層"><strong>總覽</strong></td><td data-l="內容">市集籌辦儀表板</td><td data-l="關鍵">待決事項集中一頁，先看「等你決定」：例如第一波先通知的 50 人名單</td></tr>
-        <tr><td data-l="層"><strong>排程</strong></td><td data-l="內容">每日同步＋每週進度提醒</td><td data-l="關鍵">當天確認結果寫回主表，再更新儀表板；接近活動日自動提醒未完成事項</td></tr>
-      </tbody>
-    </table>
-    <div class="note"><strong>用階段來看這個專案：</strong>籌備期先建目標和場地清單（目標層＋檔案層）→ 聯絡期用側聊逐一確認攤主（側聊層）→ 報名期合併參加者名單並套用記憶裡的規則（記憶層）→ 宣傳期從儀表板確認要通知誰（總覽層）→ 執行與結案期靠排程提醒和每日同步收尾（排程層）。每個階段狀態一變，就寫回檔案和儀表板，下一個階段才接得準。</div>
-  </section>
-
-  <section>
-    <h3 class="sec">長期協作的五條規則（最重要的一段）</h3>
-    <p class="sub">專案會亂，通常不是 Muse 記性不好，而是工作都塞在同一層。照這五條分，你就不會混淆。</p>
+  <section id="standards">
+    <h3 class="sec">一、標準有五種，先講清楚就不用一直管</h3>
+    <p class="sub">我每個網站、每個定期任務，交代時都把這五種標準講明。講一次、叫它記住，之後它照標準自己跑；標準不對，我改標準，不自己動手改內容。</p>
     <div class="rules">
-      <div class="rule"><span class="big">01</span><div><h4>一個專案 ＝ 一個目標 ＋ 多個側聊</h4><p>不要把一個側聊當成整個專案。<span class="bad">反例：把場地、攤主、參加者全塞在同一個聊天室</span>，聊到後面連 Muse 都分不清哪個數字是哪一份的。</p></div></div>
-      <div class="rule"><span class="big">02</span><div><h4>一個側聊，只做一件明確的事</h4><p>開頭先講目標和範圍；先跑小量試點（例如先做 30 筆），你確認做法對了，再跑全量。做完就結案，新工作開新側聊。</p></div></div>
-      <div class="rule"><span class="big">03</span><div><h4>好奇的分支，要分流</h4><p>好奇心強、問題會一直長分支，很正常，但要分地方問：執行中的問題留在該側聊；純好奇、探索性的問題去主聊天室或另開一個「探索」側聊。問出結論後，說一句「把這個結論寫進目標／檔案」，分支才不會白問，也不會弄亂正在執行的工作。</p></div></div>
-      <div class="rule"><span class="big">04</span><div><h4>做完一個段落，做三件事</h4><p>① 請 Muse 總結一次 ② 寫進檔案 ③ 更新儀表板。做到這三件，之後換任何側聊、甚至換一個 AI，都能馬上接上，不用靠誰的記性。</p></div></div>
-      <div class="rule"><span class="big">05</span><div><h4>數字永遠要對帳</h4><p>總數要對得回原始筆數（例如 62＋5＋3＋10＝80）。對帳能抓到真正的錯誤：例如清單一度寫成 82 筆，對帳後發現有 2 筆重複，更正為 80 筆。</p></div></div>
+      <div class="rule"><div class="big">1</div><div><h4>內容篩選標準</h4><p>什麼要、什麼不要、怎麼評分排序。例如書庫排除哪些類型、只推已完結的；新書逐本查、通過篩選才上架；餐廳優先哪些地區和口味。標準越具體，它篩得越像我自己篩的。</p></div></div>
+      <div class="rule"><div class="big">2</div><div><h4>版面喜好標準</h4><p>我喜歡的風格一次講清：文青療癒感、要有插圖和按鈕、排版要有雜誌格線、重點先講不要整牆文字。之後每個新網站自動套用，不好看我只改標準描述，不自己排版。</p></div></div>
+      <div class="rule"><div class="big">3</div><div><h4>通知標準：沒事安靜，觸發才講</h4><p>定期檢查的東西，講清什麼條件才通知：價格跌到級距、天氣明顯變化、餐廳釋出空位。沒觸發就保持安靜，不丟「一切正常」來吵人；通知時先講結論，再給數字和來源。</p></div></div>
+      <div class="rule"><div class="big">4</div><div><h4>查證標準：查不到就寫查不到，不准猜</h4><p>欄位查不到寫「無法確認」、預報還沒涵蓋寫「尚未涵蓋」，不放假連結、不拿別的來源冒充、不編數字。推薦要附理由和依據，算不出分數就不推薦。寧可不完整，也不要看起來完整但不可靠。</p></div></div>
+      <div class="rule"><div class="big">5</div><div><h4>決定邊界：哪些事不能替我做</h4><p>付款、訂位、購票、下單、替我發訊息，一律先給我看、我點頭才執行。技能只給建議不下單。邊界講一次，之後它自己會停下來問，我不用盯著它。</p></div></div>
     </div>
   </section>
 
-  <section>
-    <h3 class="sec">同時用好幾個 AI？記憶要這樣管</h3>
-    <p class="sub">Muse、Claude、ChatGPT 的內部記憶彼此不互通，各記各的一定會越記越歪。原則是：<strong>檔案為主、AI 記憶為輔、對話只是過程。</strong>每個專案留一份「可攜式主檔」，換 AI 時直接貼給它讀，不要叫它憑印象回想。</p>
-    <pre class="template" id="tpl"># 專案主檔（範本）
-目的：這件事為什麼做、做到哪算完成
-關鍵數字：最重要的幾個數字（註明日期）
-已決定：已經拍板的事，一條一行
-待決定：還在等誰決定什麼
-固定規則：每次都要遵守的做法
-檔案位置：主表、文件、儀表板分別在哪裡
-最後更新：YYYY-MM-DD，改了什麼</pre>
-    <button class="btn" id="copyBtn" type="button">複製這份主檔範本</button>
-    <span id="copyMsg" style="margin-left:10px;color:var(--teal);font-weight:700"></span>
+  <section id="examples">
+    <h3 class="sec">二、實際例子：定標準、交代一次、之後自動跑</h3>
+    <p class="sub">每個例子都是同一個結構：我的標準是什麼 → 我怎麼交代一次 → 之後它定期自動做什麼 → 我不用管什麼、只有什麼情況它才來問我。</p>
+    <div class="grid20">
+
+      <article class="case"><div class="case-head"><span class="num">1</span><h4>天氣看板（登山＋住家）</h4></div>
+        <div class="std">
+          <div><b>我的標準</b>同一天三種預報來源左右並列、每個數字標來源；預報點高度差要註明；查不到寫尚未涵蓋不准猜；只要數字不要說教；住家天氣有明顯變化才提醒。</div>
+          <div><b>我交代一次</b>「每天早上照這個標準更新看板並回報，來源分開標，查不到就寫尚未涵蓋。」</div>
+          <div><b>之後自動</b>每天早上自己查三種來源、更新公開看板、把重點送到天氣專用聊天室；住家天氣每幾小時檢查，降雨機率明顯上升或大降溫才提醒。</div>
+          <div class="ask"><b>我不用管／才找我</b>不用自己查天氣、不用維護看板。只有天氣真的有變化時它才出聲。</div>
+        </div></article>
+
+      <article class="case"><div class="case-head"><span class="num">2</span><h4>圖書館每月新書精選網站</h4></div>
+        <div class="std">
+          <div><b>我的標準</b>每月新進小說每一本詳細查作者代表作、暢銷榜、口碑討論；通過篩選才加入，沒名額限制；不適合青少年的不收；評分標準固定並公開在頁面最下面，沒選中的要能說原因。</div>
+          <div><b>我交代一次</b>「每月照這個標準篩新書、分類評分、更新網站，篩選標準放頁面底部。」</div>
+          <div><b>之後自動</b>每月自己查新進書單、逐本查證、更新網站，只把推薦重點通知我，不列整串書名。</div>
+          <div class="ask"><b>我不用管／才找我</b>不用自己翻書單、不用維護網站。只有每月新推薦出來時通知我看。</div>
+        </div></article>
+
+      <article class="case"><div class="case-head"><span class="num">3</span><h4>週末吃喝玩樂新店雷達</h4></div>
+        <div class="std">
+          <div><b>我的標準</b>優先我常去的地區；咖啡廳在意淺焙手沖、餐廳在意台式日式義式；每張卡片標網路訂位、座位數、最大特色、營業時間；查不到寫無法確認、可網路訂位要附真連結；我刪掉的店不再推薦。</div>
+          <div><b>我交代一次</b>「每週照標準整理新店更新雷達網站，每週再挑前三名推薦我。」</div>
+          <div><b>之後自動</b>每週自己找新店、查訂位與座位、更新公開網站與地圖，週末前給我前三名。</div>
+          <div class="ask"><b>我不用管／才找我</b>我只按喜歡或刪除。只有要訂位時，它先問我店家日期人數，確認才訂。</div>
+        </div></article>
+
+      <article class="case"><div class="case-head"><span class="num">4</span><h4>家人入口看板</h4></div>
+        <div class="std">
+          <div><b>我的標準</b>所有公開網站分門別類陳列在一個入口；版面雜誌格線、文青療癒、吉祥物插圖；手機上要看得清楚。</div>
+          <div><b>我交代一次</b>「以後每做一個新網站，自動加進入口看板，不用我提醒。」</div>
+          <div><b>之後自動</b>新網站上線就自動加連結、分好類；每日看板早上自動刷新進度與連結。</div>
+          <div class="ask"><b>我不用管／才找我</b>家人從一個網址進全部，我不用維護連結清單。版面不滿意時我只講感覺，它自己改。</div>
+        </div></article>
+
+      <article class="case"><div class="case-head"><span class="num">5</span><h4>小說與戲劇書庫</h4></div>
+        <div class="std">
+          <div><b>我的標準</b>排除我不喜歡的類型、只推已完結輕鬆好讀的；戲劇只推我有訂的平台；每部說明理由、依可靠可計算數據評分排序，算不出分數不推薦；只留我按加入最愛的。</div>
+          <div><b>我交代一次</b>「每週照標準找新推薦，公開版只同步我按過最愛的。」</div>
+          <div><b>之後自動</b>每週自己找新作、查數據評分、更新書庫，公開版每天自動同步最愛。</div>
+          <div class="ask"><b>我不用管／才找我</b>我只按最愛或略過，略過的不再推。不用自己整理清單。</div>
+        </div></article>
+
+      <article class="case"><div class="case-head"><span class="num">6</span><h4>投資監控</h4></div>
+        <div class="std">
+          <div><b>我的標準</b>分批買進級距先寫好、跌破馬上通知不要等固定時間；每月基本投入不擇時、加碼等級距；配息用多年平均拉平；持股有買賣才更新；技能只給建議絕不下單。</div>
+          <div><b>我交代一次</b>「照我的級距和計畫盯著，觸發才通知買什麼買多少，沒事安靜。」</div>
+          <div><b>之後自動</b>定時檢查價格與大盤、晚上核對成交回報更新持股、每月提醒投入前先講大盤位置。</div>
+          <div class="ask"><b>我不用管／才找我</b>不用自己盯盤。只有級距觸發或持股大跌時通知，下不下單我決定。</div>
+        </div></article>
+
+      <article class="case"><div class="case-head"><span class="num">7</span><h4>難訂餐廳盯空位、難訂住宿搶訂</h4></div>
+        <div class="std">
+          <div><b>我的標準</b>難訂餐廳只盯空位、有才通知、絕不自行訂位付款；搶住宿先演練跑通流程、訣竅存成技能；訂房前先列房型確認人數，不用系統預設。</div>
+          <div><b>我交代一次</b>「每天看有沒有釋出空位；搶房時你填表，我接手確認和驗證碼。」</div>
+          <div><b>之後自動</b>每天自己檢查訂位系統，沒空位安靜；搶訂時照演練好的流程填表。</div>
+          <div class="ask"><b>我不用管／才找我</b>不用每天自己刷空位。只有有空位、或搶訂要我接手確認時才找我。</div>
+        </div></article>
+
+      <article class="case"><div class="case-head"><span class="num">8</span><h4>主題拆副聊天室</h4></div>
+        <div class="std">
+          <div><b>我的標準</b>天氣、投資、訂房、搶票、讀書會各開一間副聊天室，定期回報送到對應房間，主聊天室不洗版。</div>
+          <div><b>我交代一次</b>「這個主題開副聊天室，之後都在那邊談和回報。」</div>
+          <div><b>之後自動</b>排程回報自動送到對的房間，每間保留自己的脈絡和規矩。</div>
+          <div class="ask"><b>我不用管／才找我</b>不用整理訊息。想看哪個主題就進哪間房。</div>
+        </div></article>
+
+    </div>
+    <div class="note"><strong>共同點：</strong>我花的時間都在「定標準」和「改標準」，不在管理網站。網站和檢查自己定期跑，我只在需要決定的時候出現。</div>
+  </section>
+
+
+  <section id="deploy">
+    <h3 class="sec">三、先接好 GitHub 跟部署，之後一句話就可以做網站</h3>
+    <p class="sub">我做網站不用管伺服器、不用手動上傳檔案。祕訣是先把管道接好一次：網站的程式碼放 GitHub，部署自動上線；喜好標準先講好存起來。之後想做新網站或改網站，一句話講清要什麼，Muse 做完推上 GitHub、自動部署、連結自動加進我的入口看板，我只看成品。</p>
+    <div class="rules">
+      <div class="rule"><div class="big">1</div><div><h4>一次性設定：把 GitHub 接給 Muse</h4><p>先有一個 GitHub 帳號，授權 Muse 能讀寫我的倉庫（repo）。這一步只做一次，之後每個網站都是一個倉庫，版本歷史自動保存，改壞了還能還原。</p></div></div>
+      <div class="rule"><div class="big">2</div><div><h4>一次性設定：部署自動上線</h4><p>靜態公開頁開 GitHub Pages，推上去就有公開網址；需要建置或自動部署的專案，把 Vercel 連上 GitHub 倉庫，之後每次推 code，Vercel 自動部署上線，不用我按任何按鈕。</p></div></div>
+      <div class="rule"><div class="big">3</div><div><h4>喜好標準先講好</h4><p>版面風格、吉祥物、配色、手機要看得清楚、重點先講不要整牆文字——這些喜好標準講一次、叫它記住（做得好的還能存成專屬技能，見第五章）。之後每個新網站自動套用，不用每次重新描述。</p></div></div>
+      <div class="rule"><div class="big">4</div><div><h4>之後一句話做網站</h4><p>講清三件事就好：做什麼網站、內容照什麼標準、多久更新一次。Muse 自己做頁面、推 GitHub、等自動部署上線、把連結加進口看板，最後把網址給我。改網站也一樣，一句話講要改什麼。</p></div></div>
+    </div>
+    <div class="grid20" style="margin-top:18px">
+
+      <article class="case"><div class="case-head"><span class="num">1</span><h4>靜態公開頁：GitHub Pages</h4></div>
+        <p class="does">天氣看板、新書精選、吃喝玩樂雷達、入口看板這種給大家看的靜態頁，放 GitHub Pages。免費、穩定、推上去就上線；內容定期更新也是它推、Pages 自動換新，我不用管。</p></article>
+
+      <article class="case"><div class="case-head"><span class="num">2</span><h4>需要部署的專案：Vercel 連 GitHub</h4></div>
+        <p class="does">比較複雜的網站專案放 GitHub、Vercel 連著倉庫自動部署。改版就是推新 code，上線全自動；部署失敗它會自己看紀錄修，我只收到「改好了」和新網址。</p></article>
+
+      <article class="case"><div class="case-head"><span class="num">3</span><h4>需要存資料的：留在 Muse</h4></div>
+        <p class="does">要登入、要存個人資料、要即時互動的網站，不放公開部署，留在 Muse 裡面當專屬頁面。公開的歸公開、私人的歸私人，分工先講好，之後它自己判斷放哪邊。</p></article>
+
+      <article class="case"><div class="case-head"><span class="num">4</span><h4>一句話模板，複製去用</h4></div>
+        <div class="say">幫我做一個 XX 網站：內容照我定的標準（講清篩選和更新頻率），風格照我的喜好標準，放 GitHub 上線，做好把連結加進我的入口看板。之後定期照標準自動更新，沒事不用通知我。</div>
+        <button class="btn skill-copy template-copy" type="button" data-copy="幫我做一個 XX 網站：內容照我定的標準（講清篩選和更新頻率），風格照我的喜好標準，放 GitHub 上線，做好把連結加進我的入口看板。之後定期照標準自動更新，沒事不用通知我。">複製這句話</button> <span class="skill-copy-msg" aria-live="polite"></span></article>
+
+    </div>
+    <div class="note"><strong>這也是「定標準、不用介入」：</strong>部署管道先接好、喜好標準先講好，之後做網站就只剩一句話。我不用管伺服器、不用手動上傳、不用維護連結清單——時間花在講清楚我要什麼，不在管理網站。</div>
   </section>
 
   <section id="skills">
-    <h3 class="sec">我裝過的 Skill：複製貼上就能裝</h3>
-    <p class="sub">Skill 是給 Muse 的「專業技能包」，裝了之後它做那類事情會照專業流程走。下面這 29 個是我實際裝在自己 Muse 上的。每個都可以按「複製安裝指令」，把那句話貼給你的 Muse，它會自己去找來安裝；想一次全裝，就複製全部。</p>
-    <button class="btn" type="button" data-copy="幫我把下面這些 skill 逐一找來安裝，裝好後列出每個 skill 的用途和什麼時候會自動用上：
-1. frontend-design：做網頁介面時有設計感，排版配色不像罐頭模板
-2. huashu-design：花叔 Design：用 HTML 做高保真原型、簡報、動畫，先出三個方向給你選
-3. landing-page-design：做高轉換的銷售頁、登陸頁，先想清楚結構再談視覺
-4. scroll-craft：高質感捲動式品牌登陸頁，電影感主視覺與捲動敘事
-5. scrolltide-ai-studio：捲動驅動的電影感網站：釘住畫面、視差場景、橫向捲動
-6. canvas-design：做海報與視覺藝術圖，輸出 PNG 或 PDF
-7. algorithmic-art：用程式生成演算法藝術，隨機種子加互動參數
-8. theme-factory：幫文件、簡報、網頁套上主題配色與字體
-9. logo-design：設計 Logo 與品牌標誌，含 SVG 製作與各種尺寸測試
-10. muse-video-prompt-skill：Muse 內建影片生成的提示詞工作流：寫提示詞、生成、拼接、驗證
-11. docx：建立、編輯 Word 文件，含目錄、頁碼、表格等排版
-12. xlsx：建立、編輯 Excel 試算表，公式、圖表、資料清理
-13. doc-coauthoring：一起寫文件、提案、規格書的結構化流程
-14. copywriting：寫或改網頁文案：首頁、銷售頁、定價頁的標題與訴求
-15. cro：提高頁面轉換率，判斷先改哪裡最有效
-16. emails：設計自動化 email 序列：歡迎信、養成信、挽回信
-17. social：社群內容：貼文、串文、短影音腳本、內容日曆
-18. writing-plans：動手寫程式前，先把多步驟任務寫成實作計畫
-19. test-driven-development：先寫測試再寫功能的 TDD 開發流程
-20. verification-before-completion：宣稱完成前先跑驗證，證據先於結論
-21. market-environment-analysis：全球市場環境分析，判斷風險偏好還是避險氣氛，下單前先看大環境
-22. macro-regime-detector：偵測 1–2 年尺度的市場結構轉變，輔助長線配置判斷
-23. us-market-bubble-detector：用 VIX、融資餘額、市場廣度等指標量化評估美股泡沫風險
-24. position-sizer：部位大小計算，確認每一批買多少合理
-25. ftd-detector：偵測市場落底訊號（Follow-Through Day），確認底部是否成立
-26. market-top-detector：市場頭部風險評分，判斷該不該轉保守
-27. market-breadth-analyzer：市場廣度健康度評分，看漲勢是不是只有少數股票在撐
-28. crypto-regime-analyzer：加密貨幣市場健康度評分，輔助 BTC 相關部位判斷
-29. us-stock-analysis：美股個股基本面加技術面完整分析">複製全部 29 個的安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-    <div class="group-title">設計與網頁</div>
+    <h3 class="sec">四、我用過覺得好用的技能（可以複製）</h3>
+    <p class="sub">技能（Skill）是給 Muse 的專業技能包。下面只列我真的裝過、用過、驗收過的，每個寫我實際用在哪、好用在哪、限制是什麼。按「複製安裝指令」把那句話貼給你的 Muse，它會自己去找來安裝；也可以一次複製全部。</p>
+    <p><button class="btn" id="copyAllSkills" type="button">複製全部技能的安裝指令</button> <span class="skill-copy-msg" id="copyAllMsg" aria-live="polite"></span></p>
     <div class="grid20">
-      <div class="case skill-card">
-        <h4><code>frontend-design</code></h4>
-        <p class="does">做網頁介面時有設計感，排版配色不像罐頭模板</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 frontend-design 這個 skill（做網頁介面時有設計感，排版配色不像罐頭模板）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>huashu-design</code></h4>
-        <p class="does">花叔 Design：用 HTML 做高保真原型、簡報、動畫，先出三個方向給你選</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 huashu-design 這個 skill（花叔 Design：用 HTML 做高保真原型、簡報、動畫，先出三個方向給你選）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>landing-page-design</code></h4>
-        <p class="does">做高轉換的銷售頁、登陸頁，先想清楚結構再談視覺</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 landing-page-design 這個 skill（做高轉換的銷售頁、登陸頁，先想清楚結構再談視覺）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>scroll-craft</code></h4>
-        <p class="does">高質感捲動式品牌登陸頁，電影感主視覺與捲動敘事</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 scroll-craft 這個 skill（高質感捲動式品牌登陸頁，電影感主視覺與捲動敘事）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>scrolltide-ai-studio</code></h4>
-        <p class="does">捲動驅動的電影感網站：釘住畫面、視差場景、橫向捲動</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 scrolltide-ai-studio 這個 skill（捲動驅動的電影感網站：釘住畫面、視差場景、橫向捲動）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>canvas-design</code></h4>
-        <p class="does">做海報與視覺藝術圖，輸出 PNG 或 PDF</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 canvas-design 這個 skill（做海報與視覺藝術圖，輸出 PNG 或 PDF）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>algorithmic-art</code></h4>
-        <p class="does">用程式生成演算法藝術，隨機種子加互動參數</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 algorithmic-art 這個 skill（用程式生成演算法藝術，隨機種子加互動參數）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>theme-factory</code></h4>
-        <p class="does">幫文件、簡報、網頁套上主題配色與字體</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 theme-factory 這個 skill（幫文件、簡報、網頁套上主題配色與字體）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>logo-design</code></h4>
-        <p class="does">設計 Logo 與品牌標誌，含 SVG 製作與各種尺寸測試</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 logo-design 這個 skill（設計 Logo 與品牌標誌，含 SVG 製作與各種尺寸測試）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>muse-video-prompt-skill</code></h4>
-        <p class="does">Muse 內建影片生成的提示詞工作流：寫提示詞、生成、拼接、驗證</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 muse-video-prompt-skill 這個 skill（Muse 內建影片生成的提示詞工作流：寫提示詞、生成、拼接、驗證）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
+
+      <article class="case skill-card"><div class="case-head"><span class="num">1</span><h4><code>align-grid</code> 雜誌格線排版</h4></div>
+        <p class="does">用來做什麼：Müller-Brockmann 模組格線系統，先把對齊、間距、字級階層做對再談裝飾。我實際用在：家人入口看板改版，版面從「新手拼貼感」變成雜誌編輯感。好用在哪：它管的是骨架，裝飾救不了的排版它救得了。限制：只管 layout，配色插圖還是要自己定標準。</p>
+        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 align-grid 這個 skill（Müller-Brockmann 雜誌模組格線排版，先把對齊、間距、字級階層做對）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span></article>
+
+      <article class="case skill-card"><div class="case-head"><span class="num">2</span><h4><code>design-taste-frontend</code> 設計品味</h4></div>
+        <p class="does">用來做什麼：前端設計品味規則，避免罐頭模板感。我實際用在：天氣看板美化、網站改版時先想版面。好用在哪：給的是品味判斷不是套版。限制：它的檢查工具需要特定瀏覽器環境，跑不起來時要改用截圖人工驗收。</p>
+        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 design-taste-frontend 這個 skill（前端設計品味，避免罐頭模板感）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span></article>
+
+      <article class="case skill-card"><div class="case-head"><span class="num">3</span><h4><code>impeccable</code> 編輯雜誌風設計</h4></div>
+        <p class="does">用來做什麼：高質感介面設計流程。我實際用在：入口看板做成日系雜誌編輯風那一版。好用在哪：版面紀律強，留白和字級階層處理得好。限制：偏極簡編輯風，想要可愛療癒風要另外給它吉祥物和配色標準。</p>
+        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 impeccable 這個 skill（高質感介面設計，編輯雜誌風排版）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span></article>
+
+      <article class="case skill-card"><div class="case-head"><span class="num">4</span><h4><code>ui-ux-pro-max</code> 設計系統建議</h4></div>
+        <p class="does">用來做什麼：依產品類型給設計系統建議（風格、字體、密度、動態節奏）。我實際用在：改版前先跑一次看建議，再挑合用的。好用在哪：建議有依據、可以當檢查清單。限制：建議不一定合個人喜好（它推薦的配色我沒採用），要自己篩。</p>
+        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 ui-ux-pro-max 這個 skill（依產品類型給設計系統建議：風格、字體、間距、動態）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span></article>
+
+      <article class="case skill-card"><div class="case-head"><span class="num">5</span><h4><code>market-breadth-analyzer</code> 市場廣度</h4></div>
+        <p class="does">用來做什麼：美股市場廣度健康度評分，看漲勢是不是只有少數股票在撐。我實際用在：投資級距觸發時跑一次當溫度計。好用在哪：自動抓資料、幾秒出分數，結論一兩句講完。限制：只看美股；它的減碼建議我不採用，只當參考溫度計。</p>
+        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 market-breadth-analyzer 這個 skill（美股市場廣度健康度評分）。裝好後拿一個實際情境試跑給我看，並告訴我它的限制。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span></article>
+
+      <article class="case skill-card"><div class="case-head"><span class="num">6</span><h4><code>us-market-bubble-detector</code> 泡沫偵測</h4></div>
+        <p class="does">用來做什麼：用 VIX、融資、廣度等指標量化美股泡沫風險。我實際用在：大額投入前或每季健檢跑一次。好用在哪：把「市場是不是太熱」變成可看的分數。限制：部分數據要手動蒐集，跑一次要花點時間，不適合天天跑。</p>
+        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 us-market-bubble-detector 這個 skill（量化評估美股泡沫風險）。裝好後拿一個實際情境試跑給我看，並告訴我它的限制。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span></article>
+
+      <article class="case skill-card"><div class="case-head"><span class="num">7</span><h4><code>crypto-regime-analyzer</code> 加密市場狀態</h4></div>
+        <p class="does">用來做什麼：加密貨幣市場健康度評分。我實際用在：比特幣跌到計畫級距、考慮相關部位加碼時跑一次確認環境。好用在哪：結論明確，幫忙踩煞車。限制：只看市場狀態，不預測價格。</p>
+        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 crypto-regime-analyzer 這個 skill（加密貨幣市場健康度評分）。裝好後拿一個實際情境試跑給我看，並告訴我它的限制。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span></article>
+
+      <article class="case skill-card"><div class="case-head"><span class="num">8</span><h4>台股個股進出場檢查（自己寫的）</h4></div>
+        <p class="does">用來做什麼：個股七步檢查（趨勢、位置、K線、均線、量價、指標、彙總判定 GO／等待／NO-GO）。我實際用在：衛星個股盤後檢視、加碼前確認。好用在哪：外部技能被安全檢查擋下後自己寫的，規則完全照我的標準。限制：日線盤後分析，盤中不適用；ETF 不用它，照分批紀律。</p>
+        <button class="btn skill-copy" type="button" data-copy="幫我自己寫一個台股個股進出場檢查 skill：抓日線行情算均線、KD、MACD、量價，照趨勢、位置、K線、均線、量價、指標七步檢查，輸出 GO／等待／NO-GO，只給建議不下單。寫好拿一檔股票試跑給我看。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span></article>
+
+      <article class="case skill-card"><div class="case-head"><span class="num">9</span><h4><code>mingyu</code> 命語本地排盤</h4></div>
+        <p class="does">用來做什麼：紫微斗數、八字等本地離線排盤引擎。我實際用在：排自己的命盤、先核對再解讀工作投資家人運勢。好用在哪：純本地運行、出生資料不外傳，盤面先算準再解讀。限制：盤面文字以簡體為主；命理是傳統文化參考，不做決策依據。</p>
+        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 mingyu 命語這個 skill（本地離線排盤，紫微斗數、八字等，出生資料不外傳）。裝好後先檢查它是不是真的本地運行，再用範例資料試排一次給我看。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span></article>
+
+      <article class="case skill-card"><div class="case-head"><span class="num">10</span><h4>搶訂房演練技能（自己累積的）</h4></div>
+        <p class="does">用來做什麼：把難訂住宿的搶訂訣竅存成技能：先演練、表單坑、開放時間、分工方式。我實際用在：熱門山屋正式搶訂成功。好用在哪：訣竅是實戰踩出來的，下次照做不用重學。限制：每個訂房系統不同，要各自演練一次累積。</p>
+        <button class="btn skill-copy" type="button" data-copy="幫我建立一個搶訂房演練 skill：先演練訂房流程跑到確認頁就停，把表單欄位的坑、開放時間、分工方式（你填表、我接手確認和驗證碼）記下來存成技能，下次照做。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span></article>
+
     </div>
-    <div class="group-title">文件與試算表</div>
-    <div class="grid20">
-      <div class="case skill-card">
-        <h4><code>docx</code></h4>
-        <p class="does">建立、編輯 Word 文件，含目錄、頁碼、表格等排版</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 docx 這個 skill（建立、編輯 Word 文件，含目錄、頁碼、表格等排版）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>xlsx</code></h4>
-        <p class="does">建立、編輯 Excel 試算表，公式、圖表、資料清理</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 xlsx 這個 skill（建立、編輯 Excel 試算表，公式、圖表、資料清理）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>doc-coauthoring</code></h4>
-        <p class="does">一起寫文件、提案、規格書的結構化流程</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 doc-coauthoring 這個 skill（一起寫文件、提案、規格書的結構化流程）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-    </div>
-    <div class="group-title">行銷文案</div>
-    <div class="grid20">
-      <div class="case skill-card">
-        <h4><code>copywriting</code></h4>
-        <p class="does">寫或改網頁文案：首頁、銷售頁、定價頁的標題與訴求</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 copywriting 這個 skill（寫或改網頁文案：首頁、銷售頁、定價頁的標題與訴求）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>cro</code></h4>
-        <p class="does">提高頁面轉換率，判斷先改哪裡最有效</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 cro 這個 skill（提高頁面轉換率，判斷先改哪裡最有效）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>emails</code></h4>
-        <p class="does">設計自動化 email 序列：歡迎信、養成信、挽回信</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 emails 這個 skill（設計自動化 email 序列：歡迎信、養成信、挽回信）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>social</code></h4>
-        <p class="does">社群內容：貼文、串文、短影音腳本、內容日曆</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 social 這個 skill（社群內容：貼文、串文、短影音腳本、內容日曆）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-    </div>
-    <div class="group-title">開發流程</div>
-    <div class="grid20">
-      <div class="case skill-card">
-        <h4><code>writing-plans</code></h4>
-        <p class="does">動手寫程式前，先把多步驟任務寫成實作計畫</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 writing-plans 這個 skill（動手寫程式前，先把多步驟任務寫成實作計畫）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>test-driven-development</code></h4>
-        <p class="does">先寫測試再寫功能的 TDD 開發流程</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 test-driven-development 這個 skill（先寫測試再寫功能的 TDD 開發流程）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>verification-before-completion</code></h4>
-        <p class="does">宣稱完成前先跑驗證，證據先於結論</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 verification-before-completion 這個 skill（宣稱完成前先跑驗證，證據先於結論）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-    </div>
-    <div class="group-title">投資分析</div>
-    <div class="grid20">
-      <div class="case skill-card">
-        <h4><code>market-environment-analysis</code></h4>
-        <p class="does">全球市場環境分析，判斷風險偏好還是避險氣氛，下單前先看大環境</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 market-environment-analysis 這個 skill（全球市場環境分析，判斷風險偏好還是避險氣氛，下單前先看大環境）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>macro-regime-detector</code></h4>
-        <p class="does">偵測 1–2 年尺度的市場結構轉變，輔助長線配置判斷</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 macro-regime-detector 這個 skill（偵測 1–2 年尺度的市場結構轉變，輔助長線配置判斷）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>us-market-bubble-detector</code></h4>
-        <p class="does">用 VIX、融資餘額、市場廣度等指標量化評估美股泡沫風險</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 us-market-bubble-detector 這個 skill（用 VIX、融資餘額、市場廣度等指標量化評估美股泡沫風險）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>position-sizer</code></h4>
-        <p class="does">部位大小計算，確認每一批買多少合理</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 position-sizer 這個 skill（部位大小計算，確認每一批買多少合理）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>ftd-detector</code></h4>
-        <p class="does">偵測市場落底訊號（Follow-Through Day），確認底部是否成立</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 ftd-detector 這個 skill（偵測市場落底訊號（Follow-Through Day），確認底部是否成立）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>market-top-detector</code></h4>
-        <p class="does">市場頭部風險評分，判斷該不該轉保守</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 market-top-detector 這個 skill（市場頭部風險評分，判斷該不該轉保守）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>market-breadth-analyzer</code></h4>
-        <p class="does">市場廣度健康度評分，看漲勢是不是只有少數股票在撐</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 market-breadth-analyzer 這個 skill（市場廣度健康度評分，看漲勢是不是只有少數股票在撐）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>crypto-regime-analyzer</code></h4>
-        <p class="does">加密貨幣市場健康度評分，輔助 BTC 相關部位判斷</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 crypto-regime-analyzer 這個 skill（加密貨幣市場健康度評分，輔助 BTC 相關部位判斷）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-      <div class="case skill-card">
-        <h4><code>us-stock-analysis</code></h4>
-        <p class="does">美股個股基本面加技術面完整分析</p>
-        <button class="btn skill-copy" type="button" data-copy="幫我找並安裝 us-stock-analysis 這個 skill（美股個股基本面加技術面完整分析）。裝好後簡單告訴我它能做什麼、什麼時候會自動用上。">複製安裝指令</button> <span class="skill-copy-msg" aria-live="polite"></span>
-      </div>
-    </div>
-    <div class="note"><strong>小提醒：</strong>不用一次全裝，挑你用得到的就好。裝完之後不用背指令，照平常講話交代事情，Muse 會自己判斷要不要用上對應的 skill。</div>
-  </section>
-  <section class="faq">
-    <h3 class="sec">常見疑問</h3>
-    <details><summary>對話太長，Muse 會不會忘記？</summary><p>會，它跟其他 AI 一樣有上限，太長會自動摘要，摘要可能漏細節。它的解法是三層備份：對話記最近的、記憶記決定和規則、檔案記精確數字。前提是你有請它把重要的事寫進檔案和記憶；只講過一次又沒寫下來的事，換個側聊它就可能要回頭翻原文，不保證找得到。</p></details>
-    <details><summary>側聊可以當 Project 用嗎？</summary><p>一半可以：一個側聊當一條工作線，完全正確。不行的是把整個專案塞進一個側聊。正確對照是 — Claude／ChatGPT 的 Project ≈ Muse 的「目標＋它的資料夾」；Project 裡的一次對話 ≈ 一條側聊。</p></details>
-    <details><summary>側聊之間，Muse 看得到彼此的內容嗎？</summary><p>不會自動看到全文。側聊之間靠「記憶」和「檔案」搭橋，所以重要的結論一定要寫進這兩層，只留在某個側聊裡的內容，另一個側聊不一定知道。</p></details>
-    <details><summary>我只是一般使用者，需要懂六層嗎？</summary><p>不需要。第一部分那樣用就很好。等你開始同時做好幾件事、或同一件事做了好幾週還沒結束，再回來看第二部分就好。</p></details>
+    <div class="note"><strong>誠實補充：</strong>我也裝過一些最後沒在用的技能。例如市場頭部偵測需要付費數據金鑰、而且是短線減碼邏輯，跟我的分批計畫不合，驗收後就停用了。挑技能的標準：看星數評價、是否過時、是否有人維護，裝了要拿實際情境實跑驗收，不合用就拿掉。</div>
   </section>
 
-  <section id="start">
-    <h3 class="sec">開始清單：照著做一次就會了</h3>
-    <div class="checklist"><ol style="margin:0;padding-left:22px">
-      <li><strong>今天：</strong>從 20 個例子裡挑一件你真的需要的事，直接照那句話跟 Muse 說。</li>
-      <li><strong>講一次就好：</strong>把一個你常重複講的偏好，說「幫我記住」。</li>
-      <li><strong>有專案時：</strong>先建一個目標，再開第一條側聊，只做一件小事試跑。</li>
-      <li><strong>做完時：</strong>說「幫我總結、寫進檔案」，有儀表板就一起更新。</li>
-      <li><strong>找不到東西時：</strong>電腦按 Cmd+K 搜尋，手機開 Library，或直接問 Muse。</li>
+  <section id="own-skills">
+    <h3 class="sec">五、做了覺得真的很好的，叫 Muse 做成專屬技能</h3>
+    <p class="sub">上一章是別人寫好、我裝來用的技能。這一章是反過來：某件事跟 Muse 一起做完、覺得真的很好，就叫它把做法整理成我的專屬技能存起來。以後重複用、不用每次重新交代。這也是「定標準、不用介入」的一部分——標準不只寫在排程裡，還存成技能，長期重用、越用越順。</p>
+    <div class="rules">
+      <div class="rule"><div class="big">1</div><div><h4>先跑通一次</h4><p>先真的做一次：搶一次房、查一次天氣、篩一次書。實戰踩到的坑、我糾正過的標準，都是技能裡最值錢的部分，憑空寫寫不出來。</p></div></div>
+      <div class="rule"><div class="big">2</div><div><h4>叫它整理成技能</h4><p>做完直接說：「把這次的做法整理成專屬技能存起來，包含我的標準、步驟和踩過的坑。」它會寫成一份技能檔，之後同類任務自動照做。</p></div></div>
+      <div class="rule"><div class="big">3</div><div><h4>之後說關鍵字就照做</h4><p>下次只要說「照上次那套」「用那個技能跑一次」，它就照存好的標準和流程執行，我不用再解釋一遍，也不用盯過程。</p></div></div>
+      <div class="rule"><div class="big">4</div><div><h4>用到不合，再改技能</h4><p>標準變了、流程卡住了，就改技能本身，不要每次臨場補交代。改一次，之後每次都對——跟改標準是同一個道理。</p></div></div>
+    </div>
+    <div class="grid20" style="margin-top:18px">
+
+      <article class="case"><div class="case-head"><span class="num">1</span><h4>搶訂房訣竅存成技能</h4></div>
+        <p class="does">熱門住宿搶訂實戰後，把開放時間、表單的坑（例如某個欄位要填兩次、少填確認按鈕沒反應又不跳錯誤）、分工方式（它填表、我接手確認和驗證碼）全部存成技能。下次搶同一個系統，照技能跑就好，不用重學。</p></article>
+
+      <article class="case"><div class="case-head"><span class="num">2</span><h4>登山天氣來源查證規則存成技能</h4></div>
+        <p class="does">哪種來源是什麼模型、預報點跟實際地點的高度差怎麼註明、欄位被擋住就寫尚未涵蓋不准猜、同一天只有一地查得到要全部複查——這些查證標準存成技能後，每天早上自動照規則查、照規則回報。</p></article>
+
+      <article class="case"><div class="case-head"><span class="num">3</span><h4>圖書館新書篩選標準存成技能</h4></div>
+        <p class="does">逐本查什麼、什麼算證據、什麼不算、評分怎麼算、分類怎麼分，存成技能。每月新書進來照技能篩，標準不會因為換一次對話就走樣，我只看結果。</p></article>
+
+      <article class="case"><div class="case-head"><span class="num">4</span><h4>個股進出場七步檢查自己寫成技能</h4></div>
+        <p class="does">想要的外部技能被安全檢查擋下，乾脆叫它照我的標準自己寫一個：抓行情算指標、七步檢查、輸出 GO／等待／NO-GO、只給建議不下單。寫好驗證過，之後說「分析某檔」就跑。</p></article>
+
+      <article class="case"><div class="case-head"><span class="num">5</span><h4>版面排版心得存成技能</h4></div>
+        <p class="does">網站改版好幾輪才摸清的心得——先雜誌格線骨架、再裝飾動態；拼貼式排版不要；手機寬度要自己驗證——存成技能。之後做或改任何網站，它自動先照這套來，不用我每次提醒。</p></article>
+
+      <article class="case"><div class="case-head"><span class="num">6</span><h4>一句話就能叫它存</h4></div>
+        <div class="say">這次做得很好。把做法整理成我的專屬技能存起來：包含我的標準、步驟、踩過的坑、什麼情況要先問我。以後同類的事自動照這個技能做。</div>
+        <button class="btn skill-copy template-copy" type="button" data-copy="這次做得很好。把做法整理成我的專屬技能存起來：包含我的標準、步驟、踩過的坑、什麼情況要先問我。以後同類的事自動照這個技能做。">複製這句話</button> <span class="skill-copy-msg" aria-live="polite"></span></article>
+
+    </div>
+    <div class="note"><strong>為什麼這件事重要：</strong>排程管的是「什麼時候自動做」，技能管的是「照什麼標準做」。兩邊都存好，我的喜好和經驗就變成長期資產——換主題、隔幾個月再做，它還是照我的標準，不用我介入、不用重新教。</div>
+  </section>
+
+  <section id="rules">
+    <h3 class="sec">六、怎麼把標準教給它</h3>
+    <p class="sub">標準不是一次寫完的，是用出來的。以下是我實際有效的做法。</p>
+    <div class="rules">
+      <div class="rule"><div class="big">1</div><div><h4>糾正一次，叫它記住</h4><p>它講錯來源、做錯方法時，一句話指出正確標準，說「以後都照這樣」。之後同類任務自動照新標準，不用每次重講。</p></div></div>
+      <div class="rule"><div class="big">2</div><div><h4>追問方法論，要它攤開來看</h4><p>「你真的有逐本查嗎？」「這些技能你有應用嗎？」問下去它會承認做到哪、缺口在哪，給可抽查清單。標準就是這樣被逼出來的。</p></div></div>
+      <div class="rule"><div class="big">3</div><div><h4>跑通的做法存成技能或排程</h4><p>篩選標準、檢查流程、搶訂訣竅，跑通一次就存下來並排定期執行。之後自動跑，我只看結果。</p></div></div>
+      <div class="rule"><div class="big">4</div><div><h4>不滿意改標準，不自己動手</h4><p>版面醜、推薦不準、回報太吵，我都只改標準描述讓它重做。自己動手改一次，下次還要再改；改標準，之後每次都對。</p></div></div>
+    </div>
+    <div class="checklist" style="margin-top:18px"><strong>開始清單</strong><ol style="margin:8px 0 0;padding-left:22px">
+      <li>挑一件你常重複做的事，把你的標準寫下來：要什麼、不要什麼、什麼情況通知你。</li>
+      <li>交代一次，講清頻率和決定邊界，叫它定期照標準自動做。</li>
+      <li>它做錯時糾正標準，不要自己收尾。</li>
+      <li>驗收一次：追問依據是什麼，確認經得起抽查。</li>
+      <li>跑順了就存成技能或排程，之後不用管。</li>
     </ol></div>
   </section>
 
   <section class="invite" id="invite" aria-label="Muse 邀請碼">
     <p class="invite-label">想自己試試看 Muse？</p>
-    <h3>看完這份說明，想註冊 Muse 的話<br>可以用 Morris 的邀請碼</h3>
-    <p>如果你覺得這份由 Morris 與小風一起整理出來的說明對你有幫助，註冊時歡迎使用下面的邀請碼，就當作給我們的一點支持。</p>
+    <h3>看完我的實際經驗，想註冊 Muse 的話<br>可以用我的邀請碼</h3>
+    <p>如果你覺得這份實際使用經驗整理對你有幫助，註冊時歡迎使用下面的邀請碼，就當作給我的一點支持。</p>
     <div class="invite-code-box">
       <span class="invite-code" id="inviteCode">F1RVBF</span>
       <button class="btn" id="copyInviteBtn" type="button">複製邀請碼</button>
@@ -598,73 +413,45 @@
     </div>
   </section>
 
-  <div class="credit" role="contentinfo" aria-label="協作整理署名">
-    <p class="credit-label">協作整理</p>
-    <p class="credit-main">本頁由 <strong>Morris</strong> 與 <strong>Muse AI（小風）</strong> 一起協作整理</p>
-    <p class="credit-sub">Morris 提出真實使用經驗與問題，小風負責架構說明、內容整理與本頁製作。</p>
-  </div>
-
-  <footer>這一頁是寫給第一次接觸 Muse 的人看的入門說明（第三版）。20 項常見需求為依功能推估的分類，非官方統計排名；介面入口位置可能隨版本更新微調，找不到時以 Cmd+K 搜尋或直接詢問 Muse 為準。</footer>
+  <footer>這一頁是我實際使用 Muse 的經驗整理，內容已匿名化，只講做法與效果，不含個人資料。介面入口位置可能隨版本更新微調，找不到時直接詢問 Muse 為準。</footer>
 </div>
 
 <script>
 (function(){
-  var btns=document.querySelectorAll('.filters button');
-  var cases=document.querySelectorAll('.case');
-  var titles=document.querySelectorAll('.group-title');
-  btns.forEach(function(b){ b.addEventListener('click',function(){
-    btns.forEach(function(x){x.classList.remove('active')}); b.classList.add('active');
-    var f=b.getAttribute('data-f');
-    cases.forEach(function(c){ c.hidden = !(f==='all'||c.getAttribute('data-cat')===f); });
-    titles.forEach(function(t){
-      var g=t.getAttribute('data-group'); var any=false;
-      cases.forEach(function(c){ if(c.getAttribute('data-cat')===g && !c.hidden) any=true; });
-      t.style.display = any?'':'none';
-    });
-  });});
-  var copyBtn=document.getElementById('copyBtn');
-  copyBtn.addEventListener('click',function(){
-    var txt=document.getElementById('tpl').innerText;
-    var msg=document.getElementById('copyMsg');
+  function copyText(txt, done, fail){
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(function(){msg.textContent='已複製，去貼到你的文件裡吧。';},function(){msg.textContent='複製失敗，請長按範本手動選取。';});
-    } else { msg.textContent='請長按範本手動選取複製。'; }
-  });
+      navigator.clipboard.writeText(txt).then(done,fail);
+    } else {
+      var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy')?done():fail(); }catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  }
   var copyInviteBtn=document.getElementById('copyInviteBtn');
   if(copyInviteBtn){
     copyInviteBtn.addEventListener('click',function(){
       var code=document.getElementById('inviteCode').innerText.trim();
       var imsg=document.getElementById('inviteMsg');
-      function done(){ imsg.textContent='已複製邀請碼 F1RVBF，註冊後記得在 48 小時內到「設定」兌換。'; copyInviteBtn.textContent='已複製 ✓'; setTimeout(function(){copyInviteBtn.textContent='複製邀請碼';},2200); }
-      function fail(){ imsg.textContent='複製失敗，請手動選取邀請碼 F1RVBF。'; }
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(code).then(done,fail);
-      } else {
-        var ta=document.createElement('textarea'); ta.value=code; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
-        try{ document.execCommand('copy')?done():fail(); }catch(e){ fail(); }
-        document.body.removeChild(ta);
-      }
+      copyText(code,function(){ imsg.textContent='已複製邀請碼 F1RVBF，註冊後記得在 48 小時內到「設定」兌換。'; copyInviteBtn.textContent='已複製 ✓'; setTimeout(function(){copyInviteBtn.textContent='複製邀請碼';},2200); },function(){ imsg.textContent='複製失敗，請手動選取邀請碼 F1RVBF。'; });
     });
   }
-
-  document.querySelectorAll('[data-copy]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var txt=b.getAttribute('data-copy');
-      var msg=b.parentElement.querySelector('.skill-copy-msg');
-      var old=b.textContent;
-      function done(){ if(msg)msg.textContent='已複製，貼給你的 Muse 就好。'; b.textContent='已複製 ✓'; setTimeout(function(){b.textContent=old; if(msg)msg.textContent='';},2200); }
-      function fail(){ if(msg)msg.textContent='複製失敗，請手動複製 skill 名稱再跟 Muse 說。'; }
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(txt).then(done,fail);
-      } else {
-        var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
-        try{ document.execCommand('copy')?done():fail(); }catch(e){ fail(); }
-        document.body.removeChild(ta);
-      }
+  document.querySelectorAll('.skill-copy').forEach(function(btn){
+    var orig=btn.textContent;
+    btn.addEventListener('click',function(){
+      var msg=btn.parentElement.querySelector('.skill-copy-msg');
+      copyText(btn.getAttribute('data-copy'),function(){ if(msg)msg.textContent='已複製，貼給你的 Muse 就好。'; btn.textContent='已複製 ✓'; setTimeout(function(){btn.textContent=orig;},2200); },function(){ if(msg)msg.textContent='複製失敗，請手動選取。'; });
     });
   });
+  var copyAll=document.getElementById('copyAllSkills');
+  if(copyAll){
+    copyAll.addEventListener('click',function(){
+      var lines=[]; var i=1;
+      document.querySelectorAll('.skill-copy:not(.template-copy)').forEach(function(btn){ lines.push(i+'. '+btn.getAttribute('data-copy')); i++; });
+      var msg=document.getElementById('copyAllMsg');
+      copyText('幫我依序找並安裝下面這些 skill，每個裝好後簡單告訴我它能做什麼、什麼時候會自動用上：\n'+lines.join('\n'),function(){ msg.textContent='已複製全部，貼給你的 Muse 就好。'; },function(){ msg.textContent='複製失敗，請逐個複製。'; });
+    });
+  }
 })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7fd29f4b6f494a4781f102c5f8531039"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
