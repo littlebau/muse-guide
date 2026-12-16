@@ -199,6 +199,30 @@ img{max-width:100%}
  .case{transition:transform .35s ease,box-shadow .35s ease}
  .case:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(61,47,36,.10)}
 }
+
+/* ===== 分頁切換：按鈕列固定可見，按主題只換內容、不捲動 ===== */
+.jump{position:sticky;top:0;z-index:50;box-shadow:0 6px 18px rgba(61,47,36,.08)}
+.jump .wrap{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-top:2px;padding-bottom:2px}
+.jump .wrap::-webkit-scrollbar{display:none}
+.jump button{flex:0 0 auto;white-space:nowrap;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;
+  background:var(--surface);border:1.5px solid var(--brown);color:var(--ink);border-radius:999px;
+  padding:8px 16px;min-height:40px;box-shadow:2px 2px 0 rgba(107,79,53,.25);transition:background .2s,color .2s,transform .2s}
+.jump button:hover{background:#f3e7cf}
+.jump button.active{background:var(--matcha);color:#fffdf6;border-color:var(--brown);box-shadow:2px 2px 0 rgba(107,79,53,.45)}
+.jump button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media(max-width:640px){.jump{position:sticky;top:0}.jump button{font-size:13.5px;padding:8px 13px}}
+.tab-panel[hidden]{display:none!important}
+.tab-panel{padding-top:40px}
+.tab-panel.invite{margin-top:40px}
+@media (prefers-reduced-motion: no-preference){
+  .tab-panel:not([hidden]){animation:tabIn .3s ease}
+  @keyframes tabIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+.hero{padding-bottom:24px}
+.jump{margin-top:0}
+.tab-panel figure.cover{margin-bottom:24px}
+.tab-panel .analogy{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -214,26 +238,26 @@ img{max-width:100%}
   <p class="kicker" style="margin-top:32px">柴犬與小灰陪你看</p>
   <h1>我都用 Muse 做什麼？<br><em>定好標準，它定期自己更新，我不用管理</em></h1>
   <p class="lead">這頁是我實際用 Muse 的經驗分享。我的核心方法很簡單：先把自己的喜好標準講清楚、教給它一次，之後它定期照標準自動更新網站、自動檢查、自動整理。我不用管理這些網站，也不用每天介入；只有需要我做決定時，它才會來找我。以下全部是真的跑起來的經驗，內容已匿名化，只講做法，不講個人資料。</p>
-  <figure class="cover"><img src="assets/hero.webp" alt="可愛柴犬與灰色虎斑貓坐在木屋門口，旁邊有路標" loading="eager"><figcaption><span>定好標準，剩下的交給它定期跑</span><span>吉卜力水彩風</span></figcaption></figure>
-  <div class="analogy">
-    <div><b>重點只有兩件事</b><p>一、我的喜好標準：內容怎麼篩、版面長什麼樣、什麼情況通知我、查不到怎麼辦、哪些決定不能替我做。二、不用我介入：標準教好之後，定期更新和檢查全部自動跑。</p></div>
-    <div><b>怎麼看這一頁</b><p>先看「標準有五種」，再挑有興趣的例子看我怎麼定標準、怎麼交代一次、之後它自動做什麼。最後有我用過覺得好用的技能，可以直接複製安裝指令。</p></div>
-  </div>
 </div>
 
-<nav class="jump"><div class="wrap">
-  <a class="primary" href="#standards">標準有五種</a>
-  <a href="#examples">實際例子</a>
-  <a href="#deploy">一句話做網站</a>
-  <a href="#skills">好用的技能（可複製）</a>
-  <a href="#own-skills">做成專屬技能</a>
-  <a href="#rules">怎麼教標準</a>
-  <a href="#invite">用邀請碼註冊 Muse</a>
+<nav class="jump" aria-label="主題分頁"><div class="wrap" role="tablist">
+  <button type="button" role="tab" data-tab="standards" aria-selected="true" class="active">標準有五種</button>
+  <button type="button" role="tab" data-tab="examples" aria-selected="false">實際例子</button>
+  <button type="button" role="tab" data-tab="deploy" aria-selected="false">一句話做網站</button>
+  <button type="button" role="tab" data-tab="skills" aria-selected="false">好用的技能（可複製）</button>
+  <button type="button" role="tab" data-tab="own-skills" aria-selected="false">做成專屬技能</button>
+  <button type="button" role="tab" data-tab="rules" aria-selected="false">怎麼教標準</button>
+  <button type="button" role="tab" data-tab="invite" aria-selected="false">邀請碼</button>
 </div></nav>
 
 <div class="wrap">
 
-  <section id="standards">
+  <section id="standards" class="tab-panel" role="tabpanel">
+  <figure class="cover"><img src="assets/hero.webp" alt="可愛柴犬與灰色虎斑貓坐在木屋門口，旁邊有路標" loading="eager"><figcaption><span>定好標準，剩下的交給它定期跑</span><span>吉卜力水彩風</span></figcaption></figure>
+  <div class="analogy">
+    <div><b>重點只有兩件事</b><p>一、我的喜好標準：內容怎麼篩、版面長什麼樣、什麼情況通知我、查不到怎麼辦、哪些決定不能替我做。二、不用我介入：標準教好之後，定期更新和檢查全部自動跑。</p></div>
+    <div><b>怎麼看這一頁</b><p>下面有一排主題按鈕，按哪個就只看哪個主題，內容直接換、不會往下捲。按鈕列固定在畫面上方，隨時可以按回其他主題。先看「標準有五種」，再挑有興趣的例子；最後有我用過覺得好用的技能，可以直接複製安裝指令。</p></div>
+  </div>
     <h3 class="sec">一、標準有五種，先講清楚就不用一直管</h3>
     <p class="sub">我每個網站、每個定期任務，交代時都把這五種標準講明。講一次、叫它記住，之後它照標準自己跑；標準不對，我改標準，不自己動手改內容。</p>
     <div class="rules">
@@ -245,7 +269,7 @@ img{max-width:100%}
     </div>
   </section>
 
-  <section id="examples">
+  <section id="examples" class="tab-panel" role="tabpanel" hidden>
     <h3 class="sec">二、實際例子：定標準、交代一次、之後自動跑</h3>
     <p class="sub">每個例子都是同一個結構：我的標準是什麼 → 我怎麼交代一次 → 之後它定期自動做什麼 → 我不用管什麼、只有什麼情況它才來問我。</p>
     <div class="grid20">
@@ -319,7 +343,7 @@ img{max-width:100%}
   </section>
 
 
-  <section id="deploy">
+  <section id="deploy" class="tab-panel" role="tabpanel" hidden>
     <h3 class="sec">三、先接好 GitHub 跟部署，之後一句話就可以做網站</h3>
     <p class="sub">我做網站不用管伺服器、不用手動上傳檔案。祕訣是先把管道接好一次：網站的程式碼放 GitHub，部署自動上線；喜好標準先講好存起來。之後想做新網站或改網站，一句話講清要什麼，Muse 做完推上 GitHub、自動部署、連結自動加進我的入口看板，我只看成品。</p>
     <div class="rules">
@@ -347,8 +371,8 @@ img{max-width:100%}
     <div class="note"><strong>這也是「定標準、不用介入」：</strong>部署管道先接好、喜好標準先講好，之後做網站就只剩一句話。我不用管伺服器、不用手動上傳、不用維護連結清單——時間花在講清楚我要什麼，不在管理網站。</div>
   </section>
 
+  <section id="skills" class="tab-panel" role="tabpanel" hidden>
   <figure class="scene"><img src="assets/scene-reading.webp" alt="柴犬與灰色虎斑貓一起看書的水彩插圖" loading="lazy"><figcaption><span>好用的技能，複製就能裝</span><span>技能清單</span></figcaption></figure>
-  <section id="skills">
     <h3 class="sec">四、我用過覺得好用的技能（可以複製）</h3>
     <p class="sub">技能（Skill）是給 Muse 的專業技能包。下面只列我真的裝過、用過、驗收過的，每個寫我實際用在哪、好用在哪、限制是什麼。按「複製安裝指令」把那句話貼給你的 Muse，它會自己去找來安裝；也可以一次複製全部。</p>
     <p><button class="btn" id="copyAllSkills" type="button">複製全部技能的安裝指令</button> <span class="skill-copy-msg" id="copyAllMsg" aria-live="polite"></span></p>
@@ -398,7 +422,7 @@ img{max-width:100%}
     <div class="note"><strong>誠實補充：</strong>我也裝過一些最後沒在用的技能。例如市場頭部偵測需要付費數據金鑰、而且是短線減碼邏輯，跟我的分批計畫不合，驗收後就停用了。挑技能的標準：看星數評價、是否過時、是否有人維護，裝了要拿實際情境實跑驗收，不合用就拿掉。</div>
   </section>
 
-  <section id="own-skills">
+  <section id="own-skills" class="tab-panel" role="tabpanel" hidden>
     <h3 class="sec">五、做了覺得真的很好的，叫 Muse 做成專屬技能</h3>
     <p class="sub">上一章是別人寫好、我裝來用的技能。這一章是反過來：某件事跟 Muse 一起做完、覺得真的很好，就叫它把做法整理成我的專屬技能存起來。以後重複用、不用每次重新交代。這也是「定標準、不用介入」的一部分——標準不只寫在排程裡，還存成技能，長期重用、越用越順。</p>
     <div class="rules">
@@ -432,7 +456,7 @@ img{max-width:100%}
     <div class="note"><strong>為什麼這件事重要：</strong>排程管的是「什麼時候自動做」，技能管的是「照什麼標準做」。兩邊都存好，我的喜好和經驗就變成長期資產——換主題、隔幾個月再做，它還是照我的標準，不用我介入、不用重新教。</div>
   </section>
 
-  <section id="rules">
+  <section id="rules" class="tab-panel" role="tabpanel" hidden>
     <h3 class="sec">六、怎麼把標準教給它</h3>
     <p class="sub">標準不是一次寫完的，是用出來的。以下是我實際有效的做法。</p>
     <div class="rules">
@@ -450,7 +474,7 @@ img{max-width:100%}
     </ol></div>
   </section>
 
-  <section class="invite" id="invite" aria-label="Muse 邀請碼">
+  <section class="invite tab-panel" id="invite" role="tabpanel" hidden aria-label="Muse 邀請碼">
     <p class="invite-label">想自己試試看 Muse？</p>
     <h3>看完我的實際經驗，想註冊 Muse 的話<br>可以用我的邀請碼</h3>
     <p>如果你覺得這份實際使用經驗整理對你有幫助，註冊時歡迎使用下面的邀請碼，就當作給我的一點支持。</p>
@@ -512,6 +536,28 @@ img{max-width:100%}
       copyText('幫我依序找並安裝下面這些 skill，每個裝好後簡單告訴我它能做什麼、什麼時候會自動用上：\n'+lines.join('\n'),function(){ msg.textContent='已複製全部，貼給你的 Muse 就好。'; },function(){ msg.textContent='複製失敗，請逐個複製。'; });
     });
   }
+})();
+</script>
+
+<script>
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('.jump button[data-tab]'));
+  var panels={};
+  btns.forEach(function(b){ panels[b.getAttribute('data-tab')]=document.getElementById(b.getAttribute('data-tab')); });
+  function activate(id, updateHash, fromClick){
+    if(!panels[id]) id='standards';
+    btns.forEach(function(b){
+      var on=b.getAttribute('data-tab')===id;
+      b.classList.toggle('active',on);
+      b.setAttribute('aria-selected',on?'true':'false');
+      if(on && fromClick && b.scrollIntoView) b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+    });
+    Object.keys(panels).forEach(function(k){ if(panels[k]) panels[k].hidden = (k!==id); });
+    if(updateHash && history.replaceState) history.replaceState(null,'','#'+id);
+  }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ activate(b.getAttribute('data-tab'), true, true); }); });
+  var h=(location.hash||'').replace('#','');
+  if(h && panels[h]) activate(h,false);
 })();
 </script>
 </body>
