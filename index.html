@@ -200,17 +200,20 @@ img{max-width:100%}
  .case:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(61,47,36,.10)}
 }
 
-/* ===== 分頁切換：按鈕列固定可見，按主題只換內容、不捲動 ===== */
-.jump{position:sticky;top:0;z-index:50;box-shadow:0 6px 18px rgba(61,47,36,.08)}
-.jump .wrap{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-top:2px;padding-bottom:2px}
-.jump .wrap::-webkit-scrollbar{display:none}
-.jump button{flex:0 0 auto;white-space:nowrap;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;
+/* ===== 分頁切換：按鈕全部一開始就看得到（換行、不橫滑），固定可見，按主題只換內容、不捲動 ===== */
+.jump{position:sticky;top:0;z-index:50;box-shadow:0 6px 18px rgba(61,47,36,.08);padding:12px 0 14px}
+.jump-hint{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;color:#8a6535}
+.jump-hint::before{content:"👆 ";letter-spacing:0}
+.jump .tabs{display:flex;gap:8px;flex-wrap:wrap}
+.jump button{flex:1 1 auto;white-space:nowrap;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;
   background:var(--surface);border:1.5px solid var(--brown);color:var(--ink);border-radius:999px;
-  padding:8px 16px;min-height:40px;box-shadow:2px 2px 0 rgba(107,79,53,.25);transition:background .2s,color .2s,transform .2s}
-.jump button:hover{background:#f3e7cf}
-.jump button.active{background:var(--matcha);color:#fffdf6;border-color:var(--brown);box-shadow:2px 2px 0 rgba(107,79,53,.45)}
+  padding:9px 14px;min-height:42px;box-shadow:2px 2px 0 rgba(107,79,53,.3);transition:background .2s,color .2s,transform .1s,box-shadow .1s}
+.jump button:hover{background:#f3e7cf;transform:translateY(-1px)}
+.jump button:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(107,79,53,.3)}
+.jump button.active{background:var(--matcha);color:#fffdf6;border-color:var(--brown);box-shadow:2px 2px 0 rgba(107,79,53,.5)}
 .jump button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-@media(max-width:640px){.jump{position:sticky;top:0}.jump button{font-size:13.5px;padding:8px 13px}}
+@media(max-width:640px){.jump{padding:10px 0 12px}.jump-hint{font-size:12.5px;margin-bottom:8px}
+  .jump .tabs{gap:7px}.jump button{flex:1 1 30%;font-size:13.5px;padding:8px 6px;min-height:40px}}
 .tab-panel[hidden]{display:none!important}
 .tab-panel{padding-top:40px}
 .tab-panel.invite{margin-top:40px}
@@ -240,14 +243,17 @@ img{max-width:100%}
   <p class="lead">這頁是我實際用 Muse 的經驗分享。我的核心方法很簡單：先把自己的喜好標準講清楚、教給它一次，之後它定期照標準自動更新網站、自動檢查、自動整理。我不用管理這些網站，也不用每天介入；只有需要我做決定時，它才會來找我。以下全部是真的跑起來的經驗，內容已匿名化，只講做法，不講個人資料。</p>
 </div>
 
-<nav class="jump" aria-label="主題分頁"><div class="wrap" role="tablist">
+<nav class="jump" aria-label="主題分頁"><div class="wrap">
+  <p class="jump-hint">點下面的主題按鈕，就可以切換看不同的內容（按鈕會一直固定在上方）</p>
+  <div class="tabs" role="tablist">
+  <button type="button" role="tab" data-tab="invite" aria-selected="false">🎁 邀請碼</button>
   <button type="button" role="tab" data-tab="standards" aria-selected="true" class="active">標準有五種</button>
   <button type="button" role="tab" data-tab="examples" aria-selected="false">實際例子</button>
   <button type="button" role="tab" data-tab="deploy" aria-selected="false">一句話做網站</button>
   <button type="button" role="tab" data-tab="skills" aria-selected="false">好用的技能（可複製）</button>
   <button type="button" role="tab" data-tab="own-skills" aria-selected="false">做成專屬技能</button>
   <button type="button" role="tab" data-tab="rules" aria-selected="false">怎麼教標準</button>
-  <button type="button" role="tab" data-tab="invite" aria-selected="false">邀請碼</button>
+  </div>
 </div></nav>
 
 <div class="wrap">
@@ -256,7 +262,7 @@ img{max-width:100%}
   <figure class="cover"><img src="assets/hero.webp" alt="可愛柴犬與灰色虎斑貓坐在木屋門口，旁邊有路標" loading="eager"><figcaption><span>定好標準，剩下的交給它定期跑</span><span>吉卜力水彩風</span></figcaption></figure>
   <div class="analogy">
     <div><b>重點只有兩件事</b><p>一、我的喜好標準：內容怎麼篩、版面長什麼樣、什麼情況通知我、查不到怎麼辦、哪些決定不能替我做。二、不用我介入：標準教好之後，定期更新和檢查全部自動跑。</p></div>
-    <div><b>怎麼看這一頁</b><p>下面有一排主題按鈕，按哪個就只看哪個主題，內容直接換、不會往下捲。按鈕列固定在畫面上方，隨時可以按回其他主題。先看「標準有五種」，再挑有興趣的例子；最後有我用過覺得好用的技能，可以直接複製安裝指令。</p></div>
+    <div><b>怎麼看這一頁</b><p>上面有一排主題按鈕，全部一開始就看得到、不用左右滑。點哪個就只看哪個主題，內容直接換、不會往下捲；按鈕列固定在畫面上方，隨時可以點回其他主題。想註冊的話，第一個按鈕就是邀請碼；想先看經驗，從「標準有五種」開始，再挑有興趣的例子，好用的技能可以直接複製安裝指令。</p></div>
   </div>
     <h3 class="sec">一、標準有五種，先講清楚就不用一直管</h3>
     <p class="sub">我每個網站、每個定期任務，交代時都把這五種標準講明。講一次、叫它記住，之後它照標準自己跑；標準不對，我改標準，不自己動手改內容。</p>
@@ -550,7 +556,6 @@ img{max-width:100%}
       var on=b.getAttribute('data-tab')===id;
       b.classList.toggle('active',on);
       b.setAttribute('aria-selected',on?'true':'false');
-      if(on && fromClick && b.scrollIntoView) b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
     });
     Object.keys(panels).forEach(function(k){ if(panels[k]) panels[k].hidden = (k!==id); });
     if(updateHash && history.replaceState) history.replaceState(null,'','#'+id);
