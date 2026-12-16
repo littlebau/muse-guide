@@ -4,7 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="assets/icon.webp" />
+<meta name="theme-color" content="#f7f2e7" />
 <title>我都用 Muse 做什麼？真實經驗分享</title>
 <meta name="description" content="我都用 Muse 做什麼：先把自己的喜好標準講清楚、教給它一次，之後它定期照標準自動更新網站、自動檢查、自動整理，我不用管理、不用介入。全部是實際跑起來的經驗分享，附好用技能複製清單。" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,6 +146,60 @@
   .btn.skill-copy:hover{border-color:var(--teal);color:var(--teal)}
   .skill-copy-msg{color:var(--teal);font-weight:700;font-size:13.5px;margin-left:8px}
 </style>
+
+<style>
+/* ===== 喜好標準版面：吉卜力水彩＋柴犬灰虎斑貓＋雜誌格線 =====
+   Grid: 1120 container, 8pt spacing, type 52/28/20/15/11 */
+:root{--bg:#f7f2e7;--surface:#fffdf6;--surface2:#f1e8d5;--ink:#3d2f24;--muted:#77644c;--line:#ddd0b8;
+--teal:#5f7d4f;--teal-bg:#e9efdd;--amber:#8a6535;--amber-bg:#f3e7cf;--indigo:#8a6535;--rose:#b06a6a;--radius:14px;
+--matcha:#7d9b6a;--sky:#6ea3ba;--milktea:#b98f5e;--sakura:#cf8f8f;--brown:#6b4f35}
+@media (prefers-color-scheme: dark){:root{--bg:#f7f2e7;--surface:#fffdf6;--surface2:#f1e8d5;--ink:#3d2f24;--muted:#77644c;--line:#ddd0b8;--teal-bg:#e9efdd;--amber-bg:#f3e7cf}}
+body{background:var(--bg);color:var(--ink);font-size:15px}
+.wrap{max-width:1120px;padding:0 32px}
+@media(max-width:640px){.wrap{padding:0 20px}}
+.masthead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:24px 0 16px;border-bottom:1px solid var(--ink)}
+.masthead .brand{font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;letter-spacing:.42em}
+.masthead .issue{font-size:11px;letter-spacing:.32em;color:var(--muted);white-space:nowrap}
+.hero{padding:48px 32px 0}
+@media(max-width:640px){.hero{padding:32px 20px 0}.masthead .issue{display:none}}
+.hero .kicker{font-size:11px;letter-spacing:.42em;color:#8a6535;font-weight:700;margin:0 0 24px}
+.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.18;letter-spacing:.04em;margin:0 0 24px}
+.hero h1 em{color:#5f7d4f;box-shadow:inset 0 -12px 0 #e9efdd}
+.hero p.lead{font-size:16px;color:var(--muted);max-width:68ch;margin:0 0 32px}
+figure.cover{margin:0 0 32px}
+figure.cover img,figure.scene img{width:100%;display:block;object-fit:cover;border:1px solid var(--line)}
+figure.cover img{aspect-ratio:16/9}
+figure.scene{margin:32px 0 0}
+figure.scene img{aspect-ratio:16/7}
+figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:8px;font-size:12px;color:var(--muted);letter-spacing:.08em}
+.analogy{background:transparent;border:0;border-top:1px solid var(--ink);border-radius:0;padding:24px 0 0;gap:32px}
+.analogy b{font-family:"Noto Serif TC",serif;letter-spacing:.08em}
+.jump{background:rgba(247,242,231,.94);border-bottom:1px solid var(--line);margin-top:32px}
+.jump a{background:var(--surface);border:1.5px solid var(--brown);color:var(--ink);border-radius:999px;box-shadow:2px 2px 0 rgba(107,79,53,.25)}
+.jump a.primary{background:var(--matcha);border-color:var(--brown);color:#fffdf6}
+section{padding:48px 0 0}
+h3.sec{font-family:"Noto Serif TC",serif;font-size:28px;line-height:1.3;border-top:1px solid var(--ink);padding-top:16px;margin:0 0 8px;letter-spacing:.04em}
+p.sub{max-width:68ch;margin-bottom:24px}
+.grid20{gap:16px}
+.case,.rule,.checklist{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.case{padding:20px}
+.num{background:var(--teal-bg);color:#5f7d4f;border:1px solid var(--line)}
+.say{background:#eef3f6}.say::before{color:#4d7a92}
+.note{background:var(--amber-bg);border:1px solid var(--line)}
+.rule .big{color:#8a6535}
+.btn{background:var(--matcha);color:#fffdf6;border:1.5px solid var(--brown);box-shadow:2px 2px 0 rgba(107,79,53,.3)}
+.btn:hover{filter:brightness(1.05)}
+.btn.secondary,.btn.skill-copy{background:var(--surface);color:var(--ink);border:1.5px solid var(--brown)}
+.btn.skill-copy:hover{border-color:var(--brown);background:#f6e8e8}
+.invite{background:linear-gradient(135deg,#e9efdd,#fdf6ec);border:1.5px solid var(--brown);border-radius:18px}
+.invite .invite-label{color:#8a6535}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 48px;text-align:left}
+img{max-width:100%}
+@media (prefers-reduced-motion: no-preference){
+ .case{transition:transform .35s ease,box-shadow .35s ease}
+ .case:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(61,47,36,.10)}
+}
+</style>
 </head>
 <body>
 <style>
@@ -155,8 +210,11 @@
   .case .say{margin-top:12px}
 </style>
 <div class="wrap hero">
+  <div class="masthead"><span class="brand">經驗分享</span><span class="issue">MUSE · 真實使用紀錄</span></div>
+  <p class="kicker" style="margin-top:32px">柴犬與小灰陪你看</p>
   <h1>我都用 Muse 做什麼？<br><em>定好標準，它定期自己更新，我不用管理</em></h1>
   <p class="lead">這頁是我實際用 Muse 的經驗分享。我的核心方法很簡單：先把自己的喜好標準講清楚、教給它一次，之後它定期照標準自動更新網站、自動檢查、自動整理。我不用管理這些網站，也不用每天介入；只有需要我做決定時，它才會來找我。以下全部是真的跑起來的經驗，內容已匿名化，只講做法，不講個人資料。</p>
+  <figure class="cover"><img src="assets/hero.webp" alt="可愛柴犬與灰色虎斑貓坐在木屋門口，旁邊有路標" loading="eager"><figcaption><span>定好標準，剩下的交給它定期跑</span><span>吉卜力水彩風</span></figcaption></figure>
   <div class="analogy">
     <div><b>重點只有兩件事</b><p>一、我的喜好標準：內容怎麼篩、版面長什麼樣、什麼情況通知我、查不到怎麼辦、哪些決定不能替我做。二、不用我介入：標準教好之後，定期更新和檢查全部自動跑。</p></div>
     <div><b>怎麼看這一頁</b><p>先看「標準有五種」，再挑有興趣的例子看我怎麼定標準、怎麼交代一次、之後它自動做什麼。最後有我用過覺得好用的技能，可以直接複製安裝指令。</p></div>
@@ -289,6 +347,7 @@
     <div class="note"><strong>這也是「定標準、不用介入」：</strong>部署管道先接好、喜好標準先講好，之後做網站就只剩一句話。我不用管伺服器、不用手動上傳、不用維護連結清單——時間花在講清楚我要什麼，不在管理網站。</div>
   </section>
 
+  <figure class="scene"><img src="assets/scene-reading.webp" alt="柴犬與灰色虎斑貓一起看書的水彩插圖" loading="lazy"><figcaption><span>好用的技能，複製就能裝</span><span>技能清單</span></figcaption></figure>
   <section id="skills">
     <h3 class="sec">四、我用過覺得好用的技能（可以複製）</h3>
     <p class="sub">技能（Skill）是給 Muse 的專業技能包。下面只列我真的裝過、用過、驗收過的，每個寫我實際用在哪、好用在哪、限制是什麼。按「複製安裝指令」把那句話貼給你的 Muse，它會自己去找來安裝；也可以一次複製全部。</p>
@@ -414,6 +473,7 @@
     </div>
   </section>
 
+  <figure class="scene"><img src="assets/footer.webp" alt="柴犬與灰色虎斑貓的水彩插圖" loading="lazy"><figcaption><span>標準定好，就安心過日子</span><span>謝謝收看</span></figcaption></figure>
   <footer>這一頁是我實際使用 Muse 的經驗整理，內容已匿名化，只講做法與效果，不含個人資料。介面入口位置可能隨版本更新微調，找不到時直接詢問 Muse 為準。</footer>
 </div>
 
